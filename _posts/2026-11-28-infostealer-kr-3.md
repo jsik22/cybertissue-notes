@@ -175,4 +175,4 @@ SpyCloud가 2025년 인포스틸러 감염 1,320만 건을 분석해 보니, 계
 - SecurityWeek, 상주형 Venom Stealer(2026-03): https://www.securityweek.com/venom-stealer-raises-stakes-with-continuous-credential-harvesting/
 
 ---
-이 글은 공개 자료와 C.TiSSUE 조사를 사람이 정리한 연재입니다. 조사 방법과 도구: https://github.com/jsik22/ctissue
+이 글은 공개 자료와 ctissue 조사를 사람이 정리한 연재입니다. 조사 방법과 도구: https://github.com/jsik22/ctissue

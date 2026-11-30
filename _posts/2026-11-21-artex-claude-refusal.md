@@ -80,7 +80,7 @@ ctissue는 이 도구의 탐지 지문을 만들기 위해 인터넷과 분리�
 
 ## 탐지 자료: anti-artex
 
-ctissue는 ARTEX 탐지 자료를 [anti-artex](https://github.com/jsik22/anti-artex) 저장소로 공개했다. 여러 보고와 저장소에 흩어진 IOC와 탐지 룰을 직접 확인하고 실측해 한곳에 쌓는 것이 목표다.
+ctissue는 ARTEX 탐지 자료를 [anti-artex](https://github.com/jsik22/anti-artex) 저장소로 공개했다. 여러 보고와 저장소에 흩어진 IOC와 탐지 룰을 직접 확인하고 실측해 한곳에 쌓는 것이 이 저장소의 목표다.
 
 | 항목 | 내용 |
 |---|---|

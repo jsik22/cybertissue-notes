@@ -1,4 +1,8 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer"><title>공개 case · CyberTissue</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer"><title>공개 Case · CyberTissue</title><style>
+/* 로고 i의 주황 점: 점 없는 ı 위에 주황 i를 점 높이까지만 잘라 얹는다(31%는 시스템 글꼴 700·800에서 잰 점과 줄기 사이).
+   탐색·관리콘솔 공용 — 2026-12-01 관리콘솔 CSS에 빠져 있던 것을 옮김 */
+.brand .dt{display:inline-block;position:relative;line-height:1}
+.brand .dt::after{content:"i";position:absolute;left:0;top:0;color:var(--or);clip-path:inset(0 0 69% 0)}
 *{box-sizing:border-box}
 .stale{background:var(--warn-bg);color:var(--warn-fg);padding:8px 16px;border-bottom:1px solid var(--line)}
 .alarm{background:#b3261e;color:#fff;padding:8px 16px;font-weight:600}
@@ -104,14 +108,12 @@ a{color:var(--accent)}
 .xh .bar{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 16px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;letter-spacing:.03em;color:#fff;text-decoration:none}
 .brand img{width:26px;height:26px}.brand i{color:var(--or);font-style:normal}
-/* i 점만 주황(2026-11-30 로고): 점 없는 ı 위에 주황 i를 점 높이까지만 잘라 얹는다. 31%는 시스템 글꼴 700·800에서 잰 점과 줄기 사이 */
-.brand .dt{display:inline-block;position:relative;line-height:1}
-.brand .dt::after{content:"i";position:absolute;left:0;top:0;color:var(--or);clip-path:inset(0 0 69% 0)}
 .xh nav{display:flex;gap:4px;overflow-x:auto;min-width:0}
 .xh nav a{color:#aab5cc;text-decoration:none;padding:4px 11px;border-radius:999px;font-size:13px;white-space:nowrap}
 .xh nav a.on{background:rgba(252,128,0,.16);color:#ffb066}
 .xh em{font-style:normal;background:var(--or);color:#1a0d00;border-radius:999px;padding:0 6px;margin-left:4px;font-size:11px;font-weight:700}
 .xq{margin-left:auto}
+.bar .sp{margin-left:auto}
 .xq input{background:#13203a;border:1px solid #2a3a5c;color:#fff;border-radius:999px;padding:4px 12px;width:210px}
 .xh .sw{color:#c9d2e3;text-decoration:none;font-size:13px;white-space:nowrap}
 .idx{color:#8794ad;font-size:12px;white-space:nowrap}.idx .mute{display:none}
@@ -119,9 +121,12 @@ a{color:var(--accent)}
 align-items:center}
 .hero h2{font-size:28px;margin:0 0 4px;color:#fff}.hero h2 b{color:var(--or)}
 .hero p{color:#9aa6bf;margin:0 0 14px}
+.hero p.tagline{font-size:14px;letter-spacing:.01em;color:#c9d2e3;margin:0 0 10px;white-space:nowrap}.hero p.tagline b{color:var(--or)}
 .bigq{display:flex;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 0 0 4px rgba(252,128,0,.18)}
 .bigq input{flex:1;border:0;border-radius:0;padding:11px 14px;background:#fff;color:#141a26;min-width:0}
 .bigq button{border:0;border-radius:0;background:var(--or);color:#1a0d00;font-weight:700;padding:0 18px}
+.samples{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:#9aa6bf}
+.samples span{color:#6f7d99}.samples a{color:#ffb066;text-decoration:none}.samples a:hover{text-decoration:underline}
 .chips{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
 .chips a{font:12px ui-monospace,Menlo,monospace;color:#c9d2e3;border:1px solid #2a3a5c;border-radius:999px;padding:2px 10px;text-decoration:none}
 .mapbox{background:rgba(255,255,255,.02);border:1px solid #22314f;border-radius:12px;padding:6px}
@@ -165,5 +170,5 @@ body.lg{background:radial-gradient(ellipse at 70% 30%,#1b2a4a 0,#0b1220 65%);col
 .lgm .card{color:var(--fg)}
 @media (max-width:700px){.mapcard{overflow-x:auto}.mapcard .cmap{width:760px;max-width:none}.maphint{display:block}}
 @media (max-width:700px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:repeat(2,1fr)}
-.xq{margin-left:0;width:100%}.xq input{width:100%}.hero h2{font-size:22px}}
-</style></head><body><header class="xh"><div class="bar"><a class="brand" href="../"><span><i>C</i>yberT<span class="dt">ı</span>ssue</span></a><nav><a href="../">노트</a><a href="./">공개 case</a></nav></div></header><main><h1>공개 case</h1><div class="tw"><table><thead><tr><th>case</th><th>종류</th><th>이름</th><th>회차</th><th>노트</th></tr></thead><tbody><tr><td><a href="krx-breach/">krx-breach</a></td><td>사건</td><td>한국거래소 상장공시시스템(KIND) 악성코드 침해·138명 개인정보 유출(2026-11)</td><td>1</td><td>1</td></tr></tbody></table></div></main></body></html>
+.xq{margin-left:0;width:100%}.xq input{width:100%}.hero h2{font-size:22px}.hero p.tagline{white-space:normal;font-size:12px}}
+</style></head><body><header class="xh"><div class="bar"><a class="brand" href="../"><span><i>C</i>yberT<span class="dt">ı</span>ssue</span></a><nav><a href="../">노트</a><a href="./">공개 Case 목록</a></nav></div></header><main><h1>공개 Case</h1><div class="tw"><table><thead><tr><th>Case</th><th>종류</th><th>이름</th><th>회차</th><th>노트</th></tr></thead><tbody><tr><td><a href="krx-breach/">krx-breach</a></td><td>사건</td><td>한국거래소 상장공시시스템(KIND) 악성코드 침해·138명 개인정보 유출(2026-11)</td><td>1</td><td>1</td></tr></tbody></table></div></main></body></html>

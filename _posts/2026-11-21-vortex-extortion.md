@@ -59,4 +59,4 @@ Vortex라는 데이터 갈취 그룹이 2026-11-09 무렵 유출 사이트를 �
 - WatchGuard Ransomware Tracker — VORTEX: https://www.watchguard.com/wgrd-security-hub/ransomware-tracker/vortex
 
 ---
-이 글은 CyberTissue가 공개 정보만으로 자동 조사한 결과를 사람이 검토해 올린 것입니다. 추적기·게시글의 내용은 주장이며 확정된 사실이 아닙니다. 조사 방법과 도구: https://github.com/jsik22/ctissue
+이 글은 CyberTissue가 공개 정보만으로 자동 조사한 결과를 사람이 검토해 올린 것입니다. 추적기·게시글의 내용은 주장이며 확정된 사실이 아닙니다. 조사 방법과 도구: https://github.com/jsik22/cybertissue

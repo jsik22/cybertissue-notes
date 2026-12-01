@@ -25,7 +25,7 @@ Huntress는 10월 27일, 2026년 9~10월 고객 여러 곳에서 카메라 관�
 
 - **서로 다른 점**<br>DLL을 어느 실행 파일이 로드하는지가 두 보고서에서 다르다. 침해 방식은 ASEC도 취약점·설정·내장 기능 중 무엇인지 모른다고 적었다.
 
-## ctissue로 본 것
+## CyberTissue로 본 것
 
 - **관찰**<br>Huntress가 밝힌 C2 주소가 ASEC IOC 목록에도 있고, 위협 정보 공유 플랫폼에서 이 주소에 두 보고서의 정보가 함께 묶여 있다. 두 보고서가 같은 인프라를 다룬다는 근거다.
 
@@ -60,4 +60,4 @@ Huntress는 10월 27일, 2026년 9~10월 고객 여러 곳에서 카메라 관�
 - AlienVault OTX, Camera Management Software Compromise 펄스
 
 ---
-이 글은 ctissue가 공개 정보만으로 자동 조사한 결과를 사람이 검토해 올린 것입니다. 추적기·게시글의 내용은 주장이며 확정된 사실이 아닙니다. 조사 방법과 도구: https://github.com/jsik22/ctissue
+이 글은 CyberTissue가 공개 정보만으로 자동 조사한 결과를 사람이 검토해 올린 것입니다. 추적기·게시글의 내용은 주장이며 확정된 사실이 아닙니다. 조사 방법과 도구: https://github.com/jsik22/ctissue

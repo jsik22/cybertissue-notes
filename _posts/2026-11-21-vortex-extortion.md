@@ -24,7 +24,7 @@ Vortex라는 데이터 갈취 그룹이 2026-11-09 무렵 유출 사이트를 �
 - WatchGuard: 첫 관측 2026-09, 유형 "Data Broker", 직접·이중 갈취. TTP와 초기 침투 경로는 비어 있다.
 - 추적기마다 피해 수(14·35·42)와 첫 관측 시점(9월 추정 공격일, 11-09 첫 게재)이 다르다. 수집 시점과 중복 처리의 차이로 보인다.
 
-## ctissue로 본 것
+## CyberTissue로 본 것
 
 관찰: 11-14 이후 미국 신규 게재 전수에서 Vortex 게재 15건(같은 조직의 중복 표기 포함)을 확인했다. 11-19 게재 설명은 "data held" 표기와 함께 Microsoft 365 "full capture"를 내세운다. 파일 수와 용량, 디렉터리 사용자·그룹 멤버십·기기 등록, SharePoint 사이트별 파일 목록을 적는 형식이다. 한 건은 Salesforce 조직 전체 레코드를 주장했다. 11-16~17 게재는 제목에 레코드 수(수백만~수천만 건)를 붙이고 2~3일 뒤 공개 기한을 적었다. 암호화나 시스템 중단을 말하는 게재는 없었다.
 
@@ -59,4 +59,4 @@ Vortex라는 데이터 갈취 그룹이 2026-11-09 무렵 유출 사이트를 �
 - WatchGuard Ransomware Tracker — VORTEX: https://www.watchguard.com/wgrd-security-hub/ransomware-tracker/vortex
 
 ---
-이 글은 ctissue가 공개 정보만으로 자동 조사한 결과를 사람이 검토해 올린 것입니다. 추적기·게시글의 내용은 주장이며 확정된 사실이 아닙니다. 조사 방법과 도구: https://github.com/jsik22/ctissue
+이 글은 CyberTissue가 공개 정보만으로 자동 조사한 결과를 사람이 검토해 올린 것입니다. 추적기·게시글의 내용은 주장이며 확정된 사실이 아닙니다. 조사 방법과 도구: https://github.com/jsik22/ctissue

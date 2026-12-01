@@ -62,7 +62,7 @@ updated: 2026-11-23 18:13:06 +0900
 
 ### 판매글 1: Noiem, 조달·협력사 데이터(11월 19일)
 
-![DarkForums 판매글: 'KEPCO (kepco.co.kr) — Massive Personal, Corporate & Government Procurement Data Breach(560M CSV)', 작성자 Noiem, 가입 2026-11, 글 6, 평판 0. 표별 건수 목록이 이어진다. 연락처 메일 주소 일부는 가림](https://jsik22.github.io/cybertissue-notes/assets/2026-11-23-kepco-breach/1-noiem-post.png)
+![DarkForums 판매글: 'KEPCO (kepco.co.kr) — Massive Personal, Corporate & Government Procurement Data Breach(560M CSV)', 작성자 Noiem, 가입 2026-11, 글 6, 평판 0. 표별 건수 목록이 이어진다. 연락처 메일 주소 일부는 가림](https://cybertissue.ai/assets/2026-11-23-kepco-breach/1-noiem-post.png)
 
 *Leaks › Databases 게시판. 시스템 이름은 없고 표별 건수만 적었다. 연락처는 Proton 메일 하나다.*
 
@@ -83,7 +83,7 @@ updated: 2026-11-23 18:13:06 +0900
 
 ### 판매글 2: wulen, 전기요금 고객 데이터(11월 23일)
 
-![DarkForums 판매글: 'KEPCO - KOREA', 작성자 wulen, MVP 등급, 가입 2023-12, 글 266, 평판 12. 본문은 'KEPCO KOREA DATABASE'와 한전 로고, 영어 설명, 열 이름 목록, 샘플 표, 'Total records: 26.53M', 'Price: 500$', 'Method: crypto', Telegram 연락처. 샘플 표의 개인정보와 Telegram 계정 일부는 가림](https://jsik22.github.io/cybertissue-notes/assets/2026-11-23-kepco-breach/2-wulen-post.png)
+![DarkForums 판매글: 'KEPCO - KOREA', 작성자 wulen, MVP 등급, 가입 2023-12, 글 266, 평판 12. 본문은 'KEPCO KOREA DATABASE'와 한전 로고, 영어 설명, 열 이름 목록, 샘플 표, 'Total records: 26.53M', 'Price: 500$', 'Method: crypto', Telegram 연락처. 샘플 표의 개인정보와 Telegram 계정 일부는 가림](https://cybertissue.ai/assets/2026-11-23-kepco-breach/2-wulen-post.png)
 
 *Marketplace › Sellers Place 게시판. 샘플 표(회색)는 실제 고객의 이름·연락처·주소라 가렸다.*
 

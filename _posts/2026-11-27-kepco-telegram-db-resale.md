@@ -23,7 +23,7 @@ updated: 2026-11-27 14:09:09 +0900
 * 목차
 {:toc}
 
-이 글은 [한전ON·전자조달시스템 침해 노트](https://jsik22.github.io/cybertissue-notes/2026/11/23/kepco-breach/)의 후속이다.
+이 글은 [한전ON·전자조달시스템 침해 노트](https://cybertissue.ai/2026/11/23/kepco-breach/)의 후속이다.
 
 ## 현재 상태
 

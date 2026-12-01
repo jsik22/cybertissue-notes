@@ -91,19 +91,19 @@ updated: 2026-11-19 10:11:22 +0900
 
 아래 캡처는 11월 17일 오후에 공개 페이지를 찍은 것이다. 채널·포럼 주소, 연락처, 기관 호스트명은 회색으로 가렸다. 표적 투표의 선택지는 본문과 같이 그대로 두었다. 표시 시각은 UTC다(한국 시각은 +9시간).
 
-![포럼 첫 글: 'Complete data from 31 Korean universities', 작성자 KimJEN, 가입 2026-10, 글 10, 평판 0. 채널 주소와 시스템 호스트명 목록은 가림](https://jsik22.github.io/cybertissue-notes/assets/2026-11-17-kimjen-nokrnofun/1-forum-post.png)
+![포럼 첫 글: 'Complete data from 31 Korean universities', 작성자 KimJEN, 가입 2026-10, 글 10, 평판 0. 채널 주소와 시스템 호스트명 목록은 가림](https://cybertissue.ai/assets/2026-11-17-kimjen-nokrnofun/1-forum-post.png)
 
 *포럼 첫 글(11월 14일). 채널로 안내하는 한 줄과 대학 시스템 호스트명 목록이 전부다. 계정은 10월 가입, 글 10건, 평판 0.*
 
-![Telegram 채널 정보: 'No KR No FUN', 구독자 149, 사진 3, 파일 10, 링크 18, 소개 'I like hacking websites which are located in South KR.'. 채널 주소는 가림](https://jsik22.github.io/cybertissue-notes/assets/2026-11-17-kimjen-nokrnofun/2-channel-card.png)
+![Telegram 채널 정보: 'No KR No FUN', 구독자 149, 사진 3, 파일 10, 링크 18, 소개 'I like hacking websites which are located in South KR.'. 채널 주소는 가림](https://cybertissue.ai/assets/2026-11-17-kimjen-nokrnofun/2-channel-card.png)
 
 *채널 정보(11월 17일 기준). 구독자 149명.*
 
-![채널 익명 투표 'Who's next?': police.go.kr 48%, snu.ac.kr 43%, mfds.go.kr 9%, 23표](https://jsik22.github.io/cybertissue-notes/assets/2026-11-17-kimjen-nokrnofun/3-poll-targets.png)
+![채널 익명 투표 'Who's next?': police.go.kr 48%, snu.ac.kr 43%, mfds.go.kr 9%, 23표](https://cybertissue.ai/assets/2026-11-17-kimjen-nokrnofun/3-poll-targets.png)
 
 *다음 표적 투표(11월 14일). 선택지는 경찰청·서울대·식약처다. 침해가 확인된 것이 아니라 행위자가 내건 후보다.*
 
-![채널 글: 'South Korea's college entrance exam will start in 5 days, and I will leak all the candidates' data then.'](https://jsik22.github.io/cybertissue-notes/assets/2026-11-17-kimjen-nokrnofun/4-exam-threat.png)
+![채널 글: 'South Korea's college entrance exam will start in 5 days, and I will leak all the candidates' data then.'](https://cybertissue.ai/assets/2026-11-17-kimjen-nokrnofun/4-exam-threat.png)
 
 *수능 응시자 정보 공개 예고(11월 15일).*
 

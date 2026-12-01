@@ -2,8 +2,8 @@
 title: CyberTissue Notes
 description: "공개 정보만으로 조사한 사이버 위협 이슈 분석 노트"
 author: CyberTissue
-url: https://jsik22.github.io
-baseurl: /cybertissue-notes
+url: https://cybertissue.ai
+baseurl: ""
 lang: ko
 timezone: Asia/Seoul
 theme: minima

@@ -38,31 +38,31 @@ excerpt: "인포스틸러는 브라우저의 비밀번호·쿠키·카드 파일
 updated: 2026-11-28 11:25:58 +0900
 ---
 
-![PC 본체의 서랍장 칸칸에 열쇠, 쿠키, 카드, 지갑, 말풍선, 문서, 인증서가 들어 있고, 빨간 장갑 손이 빠르게 훑으며 집어 낸다. 집어 낸 물건은 빨간 점선을 따라 가격표가 달린 봉인 상자로 모이고, 구석의 스톱워치 바늘은 거의 움직이지 않았다](https://jsik22.github.io/cybertissue-notes/assets/2026-11-28-infostealer-kr-3/1-hero.png)
+![PC 본체의 서랍장 칸칸에 열쇠, 쿠키, 카드, 지갑, 말풍선, 문서, 인증서가 들어 있고, 빨간 장갑 손이 빠르게 훑으며 집어 낸다. 집어 낸 물건은 빨간 점선을 따라 가격표가 달린 봉인 상자로 모이고, 구석의 스톱워치 바늘은 거의 움직이지 않았다](https://cybertissue.ai/assets/2026-11-28-infostealer-kr-3/1-hero.png)
 
 ## 24초 동안 일어난 일
 
 2편의 포토샵 크랙 배포 페이지를 가상 PC에서 연 기록을 다시 보자. 내려받은 압축을 풀고 설치 파일을 실행하자 '실행 오류' 창이 떴다. 사용자 눈에는 크랙이 실패한 것처럼 보인다.
 
-![ANY.RUN 분석 화면. 왼쪽 가상 PC에서는 압축을 푼 폴더의 Set-up.exe가 선택돼 있고, 그 위에 'Runtime Error — Failed to locate Framework DLL'(프레임워크 DLL을 찾지 못함) 오류 창이 떠 있다. 오른쪽에는 'Malicious activity'(악성 활동) 판정과 함께 이 PC에서 실행된 프로세스 목록이 보인다. ANY.RUN 공개 분석 기록 화면, 크랙 배포 사이트 주소는 가림](https://jsik22.github.io/cybertissue-notes/assets/2026-11-28-infostealer-kr-3/2-anyrun-vm.png)
+![ANY.RUN 분석 화면. 왼쪽 가상 PC에서는 압축을 푼 폴더의 Set-up.exe가 선택돼 있고, 그 위에 'Runtime Error — Failed to locate Framework DLL'(프레임워크 DLL을 찾지 못함) 오류 창이 떠 있다. 오른쪽에는 'Malicious activity'(악성 활동) 판정과 함께 이 PC에서 실행된 프로세스 목록이 보인다. ANY.RUN 공개 분석 기록 화면, 크랙 배포 사이트 주소는 가림](https://cybertissue.ai/assets/2026-11-28-infostealer-kr-3/2-anyrun-vm.png)
 
 그사이 뒤에서는 몇 단계를 거쳐 Lumma가 실행됐다. 이 악성 프로세스가 살아 있던 시간은 24초였다. 시작 19초쯤 뒤부터 크롬과 엣지의 비밀번호 파일과 방문 기록 파일 다섯 개를 열었다.
 
-![악성코드 분석 기록의 행위 상세 창 네 장을 2×2로 놓았다. updater.exe가 연 파일로 크롬의 Login Data For Account와 History, 엣지의 Login Data와 History가 나온다. ANY.RUN 공개 분석 기록 화면](https://jsik22.github.io/cybertissue-notes/assets/2026-11-28-infostealer-kr-3/3-anyrun-files.png)
+![악성코드 분석 기록의 행위 상세 창 네 장을 2×2로 놓았다. updater.exe가 연 파일로 크롬의 Login Data For Account와 History, 엣지의 Login Data와 History가 나온다. ANY.RUN 공개 분석 기록 화면](https://cybertissue.ai/assets/2026-11-28-infostealer-kr-3/3-anyrun-files.png)
 
 파일을 연 직후 이 프로세스는 5초 동안 외부 서버와 9번 연결해 약 420KB를 내보내고 63KB를 받았다. 보낸 내용은 암호화돼 있어 무엇이 몇 개 나갔는지는 알 수 없다.
 
-![같은 프로세스의 통신 기록. 실행 19~25초 사이 외부 서버와 맺은 연결 9건이 시각순으로 나온다. 연결마다 국가(네덜란드 8건, 미국 1건), 소속망(클라우드플레어), 보낸 양과 받은 양이 적혀 있고, 한 번에 243KB를 보낸 연결도 있다. ANY.RUN 공개 분석 기록 화면, 서버 주소는 가림](https://jsik22.github.io/cybertissue-notes/assets/2026-11-28-infostealer-kr-3/4-anyrun-net.png)
+![같은 프로세스의 통신 기록. 실행 19~25초 사이 외부 서버와 맺은 연결 9건이 시각순으로 나온다. 연결마다 국가(네덜란드 8건, 미국 1건), 소속망(클라우드플레어), 보낸 양과 받은 양이 적혀 있고, 한 번에 243KB를 보낸 연결도 있다. ANY.RUN 공개 분석 기록 화면, 서버 주소는 가림](https://cybertissue.ai/assets/2026-11-28-infostealer-kr-3/4-anyrun-net.png)
 
 SpyCloud가 2025년 인포스틸러 감염 1,320만 건을 분석해 보니, 계정 정보가 6억 4천만 건, 로그인 쿠키와 세션 정보가 86억 건 나왔다.
 
-![SpyCloud 2026 신원 노출 보고서 보도자료 화면. 위쪽 수치 상자에 '8.6B stolen session cookies enabling MFA bypass'(2단계 인증을 건너뛰게 하는 탈취 세션 쿠키 86억 건), '13.2M infostealer malware logs recovered'(회수한 인포스틸러 로그 1,320만 건)가 있고, 아래 본문에 인포스틸러 감염 1,320만 건에서 계정 정보 6억 4,240만 건이 나왔다는 문장이 있다](https://jsik22.github.io/cybertissue-notes/assets/2026-11-28-infostealer-kr-3/5-spycloud.png)
+![SpyCloud 2026 신원 노출 보고서 보도자료 화면. 위쪽 수치 상자에 '8.6B stolen session cookies enabling MFA bypass'(2단계 인증을 건너뛰게 하는 탈취 세션 쿠키 86억 건), '13.2M infostealer malware logs recovered'(회수한 인포스틸러 로그 1,320만 건)가 있고, 아래 본문에 인포스틸러 감염 1,320만 건에서 계정 정보 6억 4,240만 건이 나왔다는 문장이 있다](https://cybertissue.ai/assets/2026-11-28-infostealer-kr-3/5-spycloud.png)
 
 ## 브라우저 안의 파일 세 개
 
 브라우저에 저장한 비밀번호, 로그인 상태를 담은 쿠키, 자동 완성과 카드 정보는 PC의 프로필 폴더에 평범한 파일로 놓인다. 윈도우의 크롬이라면 사용자 폴더 아래 AppData\Local\Google\Chrome\User Data\Default다. 아래는 계정을 하나도 넣지 않은 테스트용 크롬 프로필을 새로 만들어 폴더를 열어 본 화면이다. 빈 프로필에도 이 파일들이 먼저 생긴다.
 
-![새로 만든 크롬 테스트 프로필 폴더의 파일 목록 일부. Cookies(로그인 상태), Login Data(저장된 비밀번호), Web Data(자동 완성·카드) 세 파일이 빨간 상자로 표시돼 있다. 맥에서 만든 빈 프로필이고 실제 계정은 없다](https://jsik22.github.io/cybertissue-notes/assets/2026-11-28-infostealer-kr-3/6-chrome-files.png)
+![새로 만든 크롬 테스트 프로필 폴더의 파일 목록 일부. Cookies(로그인 상태), Login Data(저장된 비밀번호), Web Data(자동 완성·카드) 세 파일이 빨간 상자로 표시돼 있다. 맥에서 만든 빈 프로필이고 실제 계정은 없다](https://cybertissue.ai/assets/2026-11-28-infostealer-kr-3/6-chrome-files.png)
 
 파일 안의 비밀번호와 쿠키는 암호화돼 있다. 윈도우는 그 열쇠를 '지금 로그인한 사용자'에게 풀어 주는 방식(DPAPI)으로 지킨다. 사용자가 실행한 악성코드는 윈도우가 보기에 사용자 본인이라 열쇠를 그대로 받는다. 안랩은 이를 인포스틸러가 브라우저 저장 정보를 노리는 이유로 꼽았다.
 
@@ -72,7 +72,7 @@ SpyCloud가 2025년 인포스틸러 감염 1,320만 건을 분석해 보니, 계
 
 로그인하면 사이트는 '이 사람은 확인이 끝났다'는 표시로 세션 ID(토큰)를 발급하고, 브라우저는 이를 쿠키에 담아 두었다가 접속할 때마다 함께 보낸다. 다음에 들어올 때 비밀번호를 다시 묻지 않는 이유다. 세션 ID는 비밀번호와 2단계 인증을 모두 통과한 뒤에 발급되므로, 쿠키째 복사해 다른 PC에서 내밀면 사이트는 검문을 다시 하지 않는다. Okta는 이를 '로그인하지 않고 로그인하는' 방식이라고 설명했다.
 
-![두 줄로 그린 과정 비교. 윗줄의 주인은 열쇠 관문(비밀번호)과 휴대폰 관문(2단계 인증)을 차례로 지나 출입증을 받고 문으로 간다. 그 출입증에서 빨간 점선이 아랫줄로 내려와 공격자의 빨간 복사본이 되고, 공격자는 흐리게 그려진 두 관문을 빨간 화살표로 비켜 가 같은 문을 연다](https://jsik22.github.io/cybertissue-notes/assets/2026-11-28-infostealer-kr-3/7-cookie.png)
+![두 줄로 그린 과정 비교. 윗줄의 주인은 열쇠 관문(비밀번호)과 휴대폰 관문(2단계 인증)을 차례로 지나 출입증을 받고 문으로 간다. 그 출입증에서 빨간 점선이 아랫줄로 내려와 공격자의 빨간 복사본이 되고, 공격자는 흐리게 그려진 두 관문을 빨간 화살표로 비켜 가 같은 문을 연다](https://cybertissue.ai/assets/2026-11-28-infostealer-kr-3/7-cookie.png)
 
 해외에서는 원인까지 확인된 사고가 있다. 2023년 1월 개발 플랫폼 CircleCI는 직원 노트북의 악성코드가 2단계 인증이 걸린 사내 로그인 쿠키를 훔쳤다고 밝혔다. 공격자는 그 직원 행세를 하며 운영 시스템 일부에 들어왔고, 악성코드는 백신에 걸리지 않았다. 구글은 2021년 유튜브 크리에이터를 노린 쿠키 탈취 캠페인을 공개하고 계정 약 4천 개를 복구했다.
 

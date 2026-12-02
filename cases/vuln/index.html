@@ -1,0 +1,176 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer"><title>공개 Case · 취약점 · CyberTissue</title><style>
+/* 로고 i의 주황 점: 점 없는 ı 위에 주황 i를 점 높이까지만 잘라 얹는다(31%는 시스템 글꼴 700·800에서 잰 점과 줄기 사이).
+   탐색·관리콘솔 공용 — 2026-12-01 관리콘솔 CSS에 빠져 있던 것을 옮김 */
+.brand .dt{display:inline-block;position:relative;line-height:1}
+.brand .dt::after{content:"i";position:absolute;left:0;top:0;color:var(--or);clip-path:inset(0 0 69% 0)}
+*{box-sizing:border-box}
+.stale{background:var(--warn-bg);color:var(--warn-fg);padding:8px 16px;border-bottom:1px solid var(--line)}
+.alarm{background:#b3261e;color:#fff;padding:8px 16px;font-weight:600}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td{word-break:keep-all;overflow-wrap:break-word;min-width:6em}
+td code,td a[href^="http"],td a[href^="/raw"]{overflow-wrap:anywhere}
+td code{display:inline-block;min-width:min(18ch,60vw)}
+td code.v{min-width:min(32ch,70vw)}
+td:has(> a[href^="/raw"]:only-child){min-width:9em}
+.src{max-width:12em}
+.iocl{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+.ioc summary,.iocrow{display:grid;grid-template-columns:9em 40em 22em 11em;gap:0 12px;padding:6px 10px;
+align-items:baseline;min-width:max-content}
+.ioc summary{list-style:none;cursor:pointer;border-top:1px solid var(--line)}
+.ioc summary::-webkit-details-marker{display:none}
+.ioc summary .t::before{content:"▸ ";color:var(--mute)}.ioc[open] summary .t::before{content:"▾ "}
+.ioch span{font-size:12px;color:var(--mute);font-weight:600}
+.ioc .v,.ioc .c{white-space:nowrap}
+.ioc summary .v{overflow:hidden;text-overflow:ellipsis}
+.ioc summary .c{overflow:hidden;text-overflow:ellipsis}
+.ioc summary .v code{display:inline;min-width:0}
+.ioc.multi summary{background:var(--warn-bg)}
+.ioc dl{display:grid;grid-template-columns:7em 1fr;gap:4px 12px;margin:0;padding:6px 10px 10px 2.2em;
+border-top:1px dashed var(--line)}
+.ioc dt{color:var(--mute);font-size:12px}.ioc dd{margin:0}
+.ioc dd code.v{white-space:normal;overflow-wrap:anywhere}
+.ioc dd .src{max-width:none}
+td:has(> .src){width:1%}
+.ag summary,.agrow{display:grid;grid-template-columns:13em 8em 14em 7em 5.5em 9.5em 10em;gap:0 12px;padding:6px 10px;
+align-items:baseline;min-width:max-content}
+.ag summary{list-style:none;cursor:pointer;border-top:1px solid var(--line)}
+.ag summary::-webkit-details-marker{display:none}
+.ag summary .i::before{content:"▸ ";color:var(--mute)}.ag[open] summary .i::before{content:"▾ "}
+.ag summary span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agh span{font-size:12px;color:var(--mute);font-weight:600}
+.ag dl{display:grid;grid-template-columns:5em 1fr;gap:4px 12px;margin:0;padding:6px 10px 10px 2.2em;border-top:1px dashed var(--line)}
+.ag dt{color:var(--mute);font-size:12px}.ag dd{margin:0}
+.tk{display:inline-block;width:8px;height:12px;margin-right:2px;vertical-align:middle;background:var(--mute);opacity:.45}
+.tk.g{background:var(--good);opacity:1}.tk.b{background:var(--bad);opacity:1}
+nav.sub{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:0 0 14px}
+nav.sub a,.ops nav.sub a{display:inline-block;padding:7px 12px;color:var(--mute);text-decoration:none;background:transparent;
+border:0;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+nav.sub a.on,.ops nav.sub a.on{color:var(--fg);background:transparent;border-left:0;border-bottom:2px solid var(--accent);
+padding-left:12px;font-weight:600}
+nav.sub a span,.ops nav.sub a span{font:12px ui-monospace,Menlo,monospace;color:var(--accent);margin-left:2px}
+.card .fd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:4px 0}.card .fd form.inline{margin:0}
+.pager{display:flex;gap:10px;align-items:center;margin:10px 0}
+th:first-child,td:first-child{white-space:nowrap}
+th{font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.nw,.nw{white-space:nowrap}
+.cnm{color:var(--mute);font-size:12px;max-width:16em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mute{color:var(--mute)}.bad{color:var(--bad);font-weight:600}.good{color:var(--good)}
+.badge{display:inline-block;padding:0 6px;border-radius:5px;border:1px solid var(--line);font-size:12px;white-space:nowrap}
+.sev-critical,.sev-high{border-color:var(--bad);color:var(--bad)}
+.multi{background:var(--warn-bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 10px}
+.card .t{font-weight:600}
+form.inline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+form.inline input[name="memo"]{flex:1 1 24em;min-width:12em}
+svg.flow{width:100%;height:auto;display:block}
+.flow .n rect{fill:#fff;stroke:#b9c3d6;stroke-width:1.2}.flow .n text{font-size:12px;fill:#141a26}
+.flow .n .c{font:600 16px ui-monospace,Menlo,monospace}.flow .n .m{fill:#667085;font-size:11px}
+.flow .n.h rect{fill:#fff4ea;stroke:#f08a3c}.flow .n.sel rect{stroke:#c75000;stroke-width:2.4}
+.flow .n.gate rect{fill:#0e1626;stroke:#0e1626}.flow .n.gate text{fill:#fff}.flow .n.gate .m{fill:#aab5cc}
+.flow .n.end rect{fill:#f2f4f8;stroke-dasharray:3 3}.flow a:hover rect{stroke:#c75000}
+.flow .e{stroke:#9aa6bf;stroke-width:1.4;fill:none}.flow .e.p{stroke:#c75000;stroke-width:2.6}.flow .e.back{stroke-dasharray:4 3}
+.flow .el{font:11px ui-monospace,Menlo,monospace;fill:#667085}.flow .el.p{fill:#c75000;font-weight:600}
+.tl{list-style:none;margin:0;padding:0}.tl li{position:relative;padding:0 0 12px 22px}
+.tl li::before{content:"";position:absolute;left:5px;top:6px;width:8px;height:8px;border-radius:50%;background:#c75000}
+.tl li::after{content:"";position:absolute;left:8px;top:16px;bottom:0;width:2px;background:#f3c9a5}
+.tl li:last-child::after{display:none}.tl li.now::before{background:#fff;border:2px solid #c75000;left:3px}
+.tl li.todo::before{background:#cdd5e2}.tl li.todo{color:#98a2b3}.tl .tt{color:#667085;font:11px ui-monospace,Menlo,monospace}
+.card .t{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.acts{margin-left:auto;display:inline-flex;flex-wrap:wrap;gap:4px}
+button.mini{display:inline-block;padding:0 6px;font-size:12px;line-height:inherit;border-radius:5px}
+.card .fd .acts{margin-left:6px}
+input[type=text],input[type=search],input[type=password],select,textarea{font:inherit;padding:5px 7px;border:1px solid var(--line);
+border-radius:6px;background:var(--bg);color:var(--fg);max-width:100%}
+textarea{width:100%;min-height:60px}
+button{font:inherit;padding:5px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);
+cursor:pointer}
+button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+pre{background:var(--code);padding:10px;border-radius:8px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+font:13px/1.45 ui-monospace,Menlo,monospace}
+details.prev pre{max-height:320px;overflow:auto}
+img.raw{max-width:100%;height:auto;border:1px solid var(--line)}
+.grid{display:flex;flex-wrap:wrap;gap:6px 18px}
+code{font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+/* 모든 표 글자 12px(2026-11-29 사용자 요청) — 코드체도 같은 크기 */
+.tw table,.iocl{font-size:12px}
+.tw code,.iocl code{font-size:12px}
+
+:root{--bg:#f2f4f8;--fg:#141a26;--mute:#667085;--card:#fff;--line:#e1e5ee;--accent:#c75000;--warn-bg:#fff1d6;
+--warn-fg:#7a4a00;--bad:#d92d20;--good:#12805c;--code:#eef1f6;--navy:#0b1220;--or:#fc8000}
+@media (prefers-color-scheme: dark){:root{--bg:#0f1626;--fg:#e4e8f0;--mute:#8c96a8;--card:#151f33;--line:#24314d;
+--accent:#ff9a3c;--warn-bg:#3a2a0c;--warn-fg:#ffd28a;--bad:#ff7b72;--good:#5fbf8f;--code:#1b2740}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+a{color:var(--accent)}
+.xh{background:radial-gradient(ellipse at 75% 40%,#1b2a4a 0,#0b1220 60%);color:#fff}
+.xh .bar{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;letter-spacing:.03em;color:#fff;text-decoration:none}
+.brand img{width:26px;height:26px}.brand i{color:var(--or);font-style:normal}
+.xh nav{display:flex;gap:4px;overflow-x:auto;min-width:0}
+.xh nav a{color:#aab5cc;text-decoration:none;padding:4px 11px;border-radius:999px;font-size:13px;white-space:nowrap}
+.xh nav a.on{background:rgba(252,128,0,.16);color:#ffb066}
+.xh em{font-style:normal;background:var(--or);color:#1a0d00;border-radius:999px;padding:0 6px;margin-left:4px;font-size:11px;font-weight:700}
+.xq{margin-left:auto}
+.bar .sp{margin-left:auto}
+.xq input{background:#13203a;border:1px solid #2a3a5c;color:#fff;border-radius:999px;padding:4px 12px;width:210px}
+.xh .sw{color:#c9d2e3;text-decoration:none;font-size:13px;white-space:nowrap}
+.idx{color:#8794ad;font-size:12px;white-space:nowrap}.idx .mute{display:none}
+.hero{max-width:1200px;margin:0 auto;padding:6px 16px 26px;display:grid;grid-template-columns:1fr minmax(0,470px);gap:20px;
+align-items:center}
+.hero h2{font-size:clamp(17px,calc((min(100vw,1200px) - 522px) / 27),25px);line-height:1.35;margin:0 0 14px;color:#fff;white-space:nowrap;letter-spacing:-.01em;font-weight:500}
+@media (max-width:1000px){.hero h2{white-space:normal}}.hero h2 b{color:var(--or)}
+.hero p{color:#9aa6bf;margin:0 0 14px}
+.hero p.tagline{font-size:14px;letter-spacing:.01em;color:#c9d2e3;margin:0 0 10px;white-space:nowrap}.hero p.tagline b{color:var(--or)}
+.bigq{display:flex;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 0 0 4px rgba(252,128,0,.18)}
+.bigq input{flex:1;border:0;border-radius:0;padding:11px 14px;background:#fff;color:#141a26;min-width:0}
+.bigq button{border:0;border-radius:0;background:var(--or);color:#1a0d00;font-weight:700;padding:0 18px}
+.samples{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:#9aa6bf}
+.samples span{color:#6f7d99}.samples a{color:#ffb066;text-decoration:none}.samples a:hover{text-decoration:underline}
+.chips{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.chips a{font:12px ui-monospace,Menlo,monospace;color:#c9d2e3;border:1px solid #2a3a5c;border-radius:999px;padding:2px 10px;text-decoration:none}
+.mapbox{background:rgba(255,255,255,.02);border:1px solid #22314f;border-radius:12px;padding:6px}
+.mapbox .cap{font-size:12px;color:#8794ad;padding:2px 8px}.mapbox .cap b{color:#ffb066;font-weight:600}
+.mapbox .none{color:#8794ad;padding:40px 12px;text-align:center}
+main{padding:16px 16px 40px;max-width:1200px;margin:0 auto}
+.sf{max-width:1200px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-size:12px}.sf p{margin:4px 0}
+h1{font-size:20px;margin:6px 0 12px}h2{font-size:15px;margin:22px 0 8px}
+.tw,.card,.iocl{border-radius:10px;box-shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08)}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px}
+.kp div{background:var(--card);border-radius:10px;padding:12px 16px;box-shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08)}
+.kp b{display:block;font:700 24px ui-monospace,Menlo,monospace}.kp b.or{color:var(--accent)}.kp span{color:var(--mute);font-size:12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.badge,button.mini{border-radius:999px}
+.sev-critical{background:#fee4e2;color:#d92d20;border-color:transparent}
+.sev-high{background:#fff0e0;color:#c75000;border-color:transparent}
+.rounds{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.rounds a{padding:2px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:12px;color:var(--mute)}
+.rounds a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+tr.closed td{opacity:.55}
+section[id^="cat-"]{scroll-margin-top:12px}section[id^="cat-"] h3{margin:18px 0 6px}
+.pv{font-size:12px;line-height:1.5;overflow-wrap:anywhere}.pv .k{font-weight:600}.pv+.pv{border-top:1px dashed var(--line)}
+.mapcard{background:var(--navy);border-radius:12px;padding:8px;margin:0 0 16px}
+.cmap{width:100%;height:auto;display:block}
+.maphint{display:none;margin:-10px 0 14px;font-size:12px}
+.cmap .e{stroke:#fc8000;stroke-opacity:.4;stroke-width:1}.cmap .e.x{stroke-dasharray:3 3;stroke-opacity:.25}
+.cmap circle{fill:#fc8000;stroke:#ffb066;stroke-width:1}
+.cmap .n-case circle{fill:#fff;stroke:#fc8000;stroke-width:3}
+.cmap .n-cat.dim circle{fill:#3a4660;stroke:#56627c}
+.cmap .n-ioc circle{fill:#13203a;stroke:#fc8000;stroke-width:2}
+.cmap .n-manual circle,.cmap .n-more circle{fill:#13203a;stroke:#8794ad;stroke-dasharray:2 2}
+.cmap .sev-critical circle{fill:#ff5a4e;stroke:#ffb4ad}
+.cmap .sev-medium circle,.cmap .sev-low circle,.cmap .sev-info circle{fill:#8794ad;stroke:#c9d2e3}
+.cmap text{fill:#c9d2e3;font:12px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.cmap .n-case text{fill:#fff;font-weight:700;font-size:14px}
+.cmap .lb{fill:#8794ad}
+.cmap a:hover circle{stroke:#fff;stroke-width:2}
+body.lg{background:radial-gradient(ellipse at 70% 30%,#1b2a4a 0,#0b1220 65%);color:#fff;min-height:100vh}
+.lgm{max-width:440px;margin:14vh auto 0;padding:16px}
+.lgm .brand{font-size:24px}.lgm .brand img{width:40px;height:40px}
+.lgm .sub{color:#9aa6bf;margin:6px 0 20px}
+.lgm .card{color:var(--fg)}
+@media (max-width:700px){.mapcard{overflow-x:auto}.mapcard .cmap{width:760px;max-width:none}.maphint{display:block}}
+@media (max-width:700px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:repeat(2,1fr)}
+.xq{margin-left:0;width:100%}.xq input{width:100%}.hero h2{font-size:18px;white-space:normal}.hero p.tagline{white-space:normal;font-size:12px}}
+</style></head><body><header class="xh"><div class="bar"><a class="brand" href="../../"><img src="../../assets/globe.png" alt="" width="26" height="26"><span><i>C</i>yberT<span class="dt">ı</span>ssue</span></a><nav><a href="../../">Home</a><a href="../../cases/" class="on">Case</a><a href="../../notes/">Note</a><a href="../../iocs/">IoC</a><a href="../../search/">검색</a></nav><form class="xq" method="get" action="../../search/"><input type="search" name="q" placeholder="IoC·Case·행위자 검색" aria-label="검색"></form></div></header><main><h1>공개 Case · 취약점</h1><nav class="sub"><a href="../">전체</a><a href="../incident/">사건</a><a href="../vuln/" class="on">취약점</a><a href="../actor/">행위자·악성코드</a><a href="../topic/">주제</a></nav><div class="tw"><table><thead><tr><th>Case</th><th>분류</th><th>이름</th><th>회차</th><th>노트</th></tr></thead><tbody><tr><td><a href="../barracuda-esg-cve-2026-116606/">barracuda-esg-cve-2026-116606</a></td><td>취약점</td><td>Barracuda ESG 인증 우회·명령 주입 체인(CVE-2026-116606·CVE-2026-111560) 실제 악용 — 노출·언급·PoC 유통 점검</td><td>1</td><td>1</td></tr><tr><td><a href="../checkpoint-php2shell-cve-2026-123039/">checkpoint-php2shell-cve-2026-123039</a></td><td>취약점</td><td>Check Point 게이트웨이 PHP2Shell(CVE-2026-109618·109619) + Gaia DynamicCLI 권한 상승(CVE-2026-123039) 연쇄 악용, TSGA 백도어·destroy_v6 와이퍼 — 언급·IOC·유통 점검</td><td>1</td><td>1</td></tr><tr><td><a href="../geoserver-rce-chain-cve-2026-120705/">geoserver-rce-chain-cve-2026-120705</a></td><td>취약점</td><td>GeoServer 비인증 RCE 체인(CVE-2026-120705·129243 KEV 등재, 129244·129245·129242·120704) 실제 악용 — 언급·IOC·유통 점검</td><td>1</td><td>1</td></tr><tr><td><a href="../java-rce-prenotice-2026-11/">java-rce-prenotice-2026-11</a></td><td>취약점</td><td>Java(OpenJDK 17.0.6 이상) 인증 없는 원격 코드 실행 취약점 사전 공지 — CVE 미지정, 오라클 패치 대기</td><td>16</td><td>1</td></tr><tr><td><a href="../litellm-guardrail-rce-cve-2026-40217/">litellm-guardrail-rce-cve-2026-40217</a></td><td>취약점</td><td>LiteLLM 커스텀 코드 가드레일 샌드박스 탈출 CVE-2026-40217 — CISA KEV 2026-11-18</td><td>1</td><td>1</td></tr><tr><td><a href="../mitel-micollab-awv-cve-2026-133323/">mitel-micollab-awv-cve-2026-133323</a></td><td>취약점</td><td>Mitel MiCollab AWV 취약점 5건(CVE-2026-133323·133303·133275·133311·133324, MISA-2026-0012) KEV 등재·실제 악용 — 언급·IOC·유통 점검</td><td>1</td><td>1</td></tr><tr><td><a href="../nfs2root/">nfs2root</a></td><td>취약점</td><td>NFS2ROOT — 리눅스 커널 NFS 서버(nfsd) 원격 root 취약점(CVE-2026-99362)</td><td>1</td><td>1</td></tr><tr><td><a href="../nginx2root/">nginx2root</a></td><td>취약점</td><td>nginx2root — nginx 원격 코드 실행 취약점 5개(대표 CVE-2026-123007, HTTP/2)와 Linux 커널 SCTP 권한 상승 연계</td><td>14</td><td>1</td></tr><tr><td><a href="../openssh-sshole-cve-2026-123158/">openssh-sshole-cve-2026-123158</a></td><td>취약점</td><td>OpenSSH &#x27;SSHole&#x27; 비밀번호 인증 우회(CVE-2026-123158, musl·PAM 미사용 환경) 실제 악용 — 언급·PoC 유통·랜섬웨어 연계 점검</td><td>1</td><td>1</td></tr><tr><td><a href="../sonicwall-sslvpn-cve-2026-19868/">sonicwall-sslvpn-cve-2026-19868</a></td><td>취약점</td><td>SonicWall SonicOS SSLVPN SAML MFA 우회(CVE-2026-19868) 실제 악용 — 언급·랜섬웨어 연계·PoC 유통 점검</td><td>1</td><td>1</td></tr><tr><td><a href="../vcenter-cve-2026-123890/">vcenter-cve-2026-123890</a></td><td>취약점</td><td>VMware vCenter 인증 우회 CVE-2026-123890 — ARMORY CASTLE(BONESAW) 제로데이 악용, KEV 2026-11-20</td><td>1</td><td>1</td></tr></tbody></table></div></main><footer class="sf"><p>공개 정보만으로 조사한 사이버 위협 이슈 분석 노트. 게시글·추적기의 내용은 주장이며 확정된 사실이 아닙니다.</p><p><a href="https://github.com/jsik22/cybertissue">GitHub</a> · <a href="../../feed.xml">RSS</a> · <a href="../../about/">소개</a></p></footer></body></html>

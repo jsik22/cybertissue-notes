@@ -7,21 +7,30 @@ function norm(s) {
   return String(s === null || s === undefined ? "" : s).toLowerCase();
 }
 
+/* 검색어를 낱말(띄어쓰기)로 나눠 모두 들어 있으면 일치(대소문자 무시, 2026-12-02 — 내부 검색과 같은 원칙).
+   Case는 이름·공개 발견 제목·노트(제목·본문)를 합친 글, 노트는 제목·본문, 발견은 제목, IoC는 값·유형에서 찾는다. */
 function searchIndex(data, q, limit) {
   limit = limit || 50;
-  var t = norm(q).trim();
+  var toks = norm(q).split(/\s+/).filter(function (x) { return x; });
   var out = { cases: [], notes: [], findings: [], iocs: [] };
-  if (!t) {
+  if (!toks.length) {
     return out;
   }
   function has() {
-    for (var i = 0; i < arguments.length; i++) {
-      if (norm(arguments[i]).indexOf(t) !== -1) {
-        return true;
+    var all = Array.prototype.map.call(arguments, norm).join(" ");
+    for (var i = 0; i < toks.length; i++) {
+      if (all.indexOf(toks[i]) === -1) {
+        return false;
       }
     }
-    return false;
+    return true;
   }
+  var byCase = {};
+  function add(c, v) {
+    if (c) { (byCase[c] = byCase[c] || []).push(v); }
+  }
+  (data.notes || []).forEach(function (n) { add(n.case, n.title); add(n.case, n.text); });
+  (data.findings || []).forEach(function (f) { add(f.case, f.title); });
   function pick(list, key, test) {
     (list || []).forEach(function (x) {
       if (out[key].length < limit && test(x)) {
@@ -29,10 +38,10 @@ function searchIndex(data, q, limit) {
       }
     });
   }
-  pick(data.cases, "cases", function (c) { return has(c.id, c.name); });
-  pick(data.notes, "notes", function (n) { return has(n.title); });
+  pick(data.cases, "cases", function (c) { return has.apply(null, [c.id, c.name].concat(byCase[c.id] || [])); });
+  pick(data.notes, "notes", function (n) { return has(n.title, n.text); });
   pick(data.findings, "findings", function (f) { return has(f.title); });
-  pick(data.iocs, "iocs", function (i) { return has(i.value); });
+  pick(data.iocs, "iocs", function (i) { return has(i.value, i.type); });
   return out;
 }
 

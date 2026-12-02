@@ -65,14 +65,32 @@ td.nw,.nw{white-space:nowrap}
 .card .t{font-weight:600}
 form.inline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
 form.inline input[name="memo"]{flex:1 1 24em;min-width:12em}
-svg.flow{width:100%;height:auto;display:block}
-.flow .n rect{fill:#fff;stroke:#b9c3d6;stroke-width:1.2}.flow .n text{font-size:12px;fill:#141a26}
-.flow .n .c{font:600 16px ui-monospace,Menlo,monospace}.flow .n .m{fill:#667085;font-size:11px}
-.flow .n.h rect{fill:#fff4ea;stroke:#f08a3c}.flow .n.sel rect{stroke:#c75000;stroke-width:2.4}
-.flow .n.gate rect{fill:#0e1626;stroke:#0e1626}.flow .n.gate text{fill:#fff}.flow .n.gate .m{fill:#aab5cc}
-.flow .n.end rect{fill:#f2f4f8;stroke-dasharray:3 3}.flow a:hover rect{stroke:#c75000}
-.flow .e{stroke:#9aa6bf;stroke-width:1.4;fill:none}.flow .e.p{stroke:#c75000;stroke-width:2.6}.flow .e.back{stroke-dasharray:4 3}
-.flow .el{font:11px ui-monospace,Menlo,monospace;fill:#667085}.flow .el.p{fill:#c75000;font-weight:600}
+/* 결정 대기 흐름 — 단계 진행 막대(2026-12-02 시안 A) */
+.stp{display:flex;align-items:flex-start;overflow-x:auto;padding:6px 2px 4px}
+.stp .st{flex:0 0 auto;width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--fg);
+text-align:center}
+.stp .st b{font-size:13px;font-weight:600}.stp .st small{font-size:11px;color:var(--mute)}
+.stp .o{width:46px;height:46px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+font:700 15px ui-monospace,Menlo,monospace;background:#f0f2f6;color:#8a93a5}
+.stp .st.h .o{background:var(--card);border:2px solid var(--accent);color:var(--accent)}
+.stp .st.done .o{background:#0b1220;color:#fff}
+.stp a.st:hover .o{box-shadow:0 0 0 3px rgba(199,80,0,.18)}.stp .st.sel .o{box-shadow:0 0 0 3px var(--accent)}.stp .st.sel b{color:var(--accent)}
+.stp .gate{width:124px}
+.stp .g{height:46px;padding:0 12px;border-radius:12px;box-sizing:border-box;display:flex;align-items:center;gap:6px;background:var(--warn-bg);
+border:1px solid #f3c9a5;color:var(--warn-fg);font-size:13px;font-weight:700;white-space:nowrap}
+.stp .ln{flex:1 1 24px;min-width:24px;display:flex;flex-direction:column;align-items:center;padding-top:12px}
+.stp .ln::after{content:"";display:block;width:100%;height:2px;margin-top:2px;background:#c9d1df}
+.stp .ln i{font:11px ui-monospace,Menlo,monospace;font-style:normal;color:var(--mute)}
+.stp .ln.p::after{height:3px;background:var(--accent)}.stp .ln.p i{color:var(--accent);font-weight:700}
+.stp .br{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;font-size:11px;color:var(--mute)}
+.stp .bo{color:var(--mute);text-decoration:none;white-space:nowrap}.stp a.bo{text-decoration:underline dotted}
+.stp .bo.p,.stp .bo.sel{color:var(--accent);font-weight:700}
+.stl{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--mute)}
+.stl span{display:flex;align-items:center;gap:6px}
+.stl .k{display:inline-block;width:12px;height:12px;border-radius:50%;box-sizing:border-box;background:#f0f2f6}
+.stl .k.h{background:var(--card);border:2px solid var(--accent)}
+.stl .k.g{width:18px;border-radius:4px;background:var(--warn-bg);border:1px solid #f3c9a5}
+.stl .k.p{width:18px;height:3px;border-radius:0;background:var(--accent)}
 .tl{list-style:none;margin:0;padding:0}.tl li{position:relative;padding:0 0 12px 22px}
 .tl li::before{content:"";position:absolute;left:5px;top:6px;width:8px;height:8px;border-radius:50%;background:#c75000}
 .tl li::after{content:"";position:absolute;left:8px;top:16px;bottom:0;width:2px;background:#f3c9a5}

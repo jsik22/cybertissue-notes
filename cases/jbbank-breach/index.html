@@ -1,0 +1,174 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer"><title>전북은행 모바일 웹 비대면 상품가입 서버 해킹, 고객·직원 467명 정보 유출(2026-11-24) · CyberTissue</title><style>
+/* 로고 i의 주황 점: 점 없는 ı 위에 주황 i를 점 높이까지만 잘라 얹는다(31%는 시스템 글꼴 700·800에서 잰 점과 줄기 사이).
+   탐색·관리콘솔 공용 — 2026-12-01 관리콘솔 CSS에 빠져 있던 것을 옮김 */
+.brand .dt{display:inline-block;position:relative;line-height:1}
+.brand .dt::after{content:"i";position:absolute;left:0;top:0;color:var(--or);clip-path:inset(0 0 69% 0)}
+*{box-sizing:border-box}
+.stale{background:var(--warn-bg);color:var(--warn-fg);padding:8px 16px;border-bottom:1px solid var(--line)}
+.alarm{background:#b3261e;color:#fff;padding:8px 16px;font-weight:600}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td{word-break:keep-all;overflow-wrap:break-word;min-width:6em}
+td code,td a[href^="http"],td a[href^="/raw"]{overflow-wrap:anywhere}
+td code{display:inline-block;min-width:min(18ch,60vw)}
+td code.v{min-width:min(32ch,70vw)}
+td:has(> a[href^="/raw"]:only-child){min-width:9em}
+.src{max-width:12em}
+.iocl{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+.ioc summary,.iocrow{display:grid;grid-template-columns:9em 40em 22em 11em;gap:0 12px;padding:6px 10px;
+align-items:baseline;min-width:max-content}
+.ioc summary{list-style:none;cursor:pointer;border-top:1px solid var(--line)}
+.ioc summary::-webkit-details-marker{display:none}
+.ioc summary .t::before{content:"▸ ";color:var(--mute)}.ioc[open] summary .t::before{content:"▾ "}
+.ioch span{font-size:12px;color:var(--mute);font-weight:600}
+.ioc .v,.ioc .c{white-space:nowrap}
+.ioc summary .v{overflow:hidden;text-overflow:ellipsis}
+.ioc summary .c{overflow:hidden;text-overflow:ellipsis}
+.ioc summary .v code{display:inline;min-width:0}
+.ioc.multi summary{background:var(--warn-bg)}
+.ioc dl{display:grid;grid-template-columns:7em 1fr;gap:4px 12px;margin:0;padding:6px 10px 10px 2.2em;
+border-top:1px dashed var(--line)}
+.ioc dt{color:var(--mute);font-size:12px}.ioc dd{margin:0}
+.ioc dd code.v{white-space:normal;overflow-wrap:anywhere}
+.ioc dd .src{max-width:none}
+td:has(> .src){width:1%}
+.ag summary,.agrow{display:grid;grid-template-columns:13em 8em 14em 7em 5.5em 9.5em 10em;gap:0 12px;padding:6px 10px;
+align-items:baseline;min-width:max-content}
+.ag summary{list-style:none;cursor:pointer;border-top:1px solid var(--line)}
+.ag summary::-webkit-details-marker{display:none}
+.ag summary .i::before{content:"▸ ";color:var(--mute)}.ag[open] summary .i::before{content:"▾ "}
+.ag summary span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agh span{font-size:12px;color:var(--mute);font-weight:600}
+.ag dl{display:grid;grid-template-columns:5em 1fr;gap:4px 12px;margin:0;padding:6px 10px 10px 2.2em;border-top:1px dashed var(--line)}
+.ag dt{color:var(--mute);font-size:12px}.ag dd{margin:0}
+.tk{display:inline-block;width:8px;height:12px;margin-right:2px;vertical-align:middle;background:var(--mute);opacity:.45}
+.tk.g{background:var(--good);opacity:1}.tk.b{background:var(--bad);opacity:1}
+nav.sub{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:0 0 14px}
+nav.sub a,.ops nav.sub a{display:inline-block;padding:7px 12px;color:var(--mute);text-decoration:none;background:transparent;
+border:0;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+nav.sub a.on,.ops nav.sub a.on{color:var(--fg);background:transparent;border-left:0;border-bottom:2px solid var(--accent);
+padding-left:12px;font-weight:600}
+nav.sub a span,.ops nav.sub a span{font:12px ui-monospace,Menlo,monospace;color:var(--accent);margin-left:2px}
+.card .fd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:4px 0}.card .fd form.inline{margin:0}
+.pager{display:flex;gap:10px;align-items:center;margin:10px 0}
+th:first-child,td:first-child{white-space:nowrap}
+th{font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.nw,.nw{white-space:nowrap}
+.cnm{color:var(--mute);font-size:12px;max-width:16em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mute{color:var(--mute)}.bad{color:var(--bad);font-weight:600}.good{color:var(--good)}
+.badge{display:inline-block;padding:0 6px;border-radius:5px;border:1px solid var(--line);font-size:12px;white-space:nowrap}
+.sev-critical,.sev-high{border-color:var(--bad);color:var(--bad)}
+.multi{background:var(--warn-bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 10px}
+.card .t{font-weight:600}
+form.inline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+form.inline input[name="memo"]{flex:1 1 24em;min-width:12em}
+svg.flow{width:100%;height:auto;display:block}
+.flow .n rect{fill:#fff;stroke:#b9c3d6;stroke-width:1.2}.flow .n text{font-size:12px;fill:#141a26}
+.flow .n .c{font:600 16px ui-monospace,Menlo,monospace}.flow .n .m{fill:#667085;font-size:11px}
+.flow .n.h rect{fill:#fff4ea;stroke:#f08a3c}.flow .n.sel rect{stroke:#c75000;stroke-width:2.4}
+.flow .n.gate rect{fill:#0e1626;stroke:#0e1626}.flow .n.gate text{fill:#fff}.flow .n.gate .m{fill:#aab5cc}
+.flow .n.end rect{fill:#f2f4f8;stroke-dasharray:3 3}.flow a:hover rect{stroke:#c75000}
+.flow .e{stroke:#9aa6bf;stroke-width:1.4;fill:none}.flow .e.p{stroke:#c75000;stroke-width:2.6}.flow .e.back{stroke-dasharray:4 3}
+.flow .el{font:11px ui-monospace,Menlo,monospace;fill:#667085}.flow .el.p{fill:#c75000;font-weight:600}
+.tl{list-style:none;margin:0;padding:0}.tl li{position:relative;padding:0 0 12px 22px}
+.tl li::before{content:"";position:absolute;left:5px;top:6px;width:8px;height:8px;border-radius:50%;background:#c75000}
+.tl li::after{content:"";position:absolute;left:8px;top:16px;bottom:0;width:2px;background:#f3c9a5}
+.tl li:last-child::after{display:none}.tl li.now::before{background:#fff;border:2px solid #c75000;left:3px}
+.tl li.todo::before{background:#cdd5e2}.tl li.todo{color:#98a2b3}.tl .tt{color:#667085;font:11px ui-monospace,Menlo,monospace}
+.card .t{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.acts{margin-left:auto;display:inline-flex;flex-wrap:wrap;gap:4px}
+button.mini{display:inline-block;padding:0 6px;font-size:12px;line-height:inherit;border-radius:5px}
+.card .fd .acts{margin-left:6px}
+input[type=text],input[type=search],input[type=password],select,textarea{font:inherit;padding:5px 7px;border:1px solid var(--line);
+border-radius:6px;background:var(--bg);color:var(--fg);max-width:100%}
+textarea{width:100%;min-height:60px}
+button{font:inherit;padding:5px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);
+cursor:pointer}
+button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+pre{background:var(--code);padding:10px;border-radius:8px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+font:13px/1.45 ui-monospace,Menlo,monospace}
+details.prev pre{max-height:320px;overflow:auto}
+img.raw{max-width:100%;height:auto;border:1px solid var(--line)}
+.grid{display:flex;flex-wrap:wrap;gap:6px 18px}
+code{font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+/* 모든 표 글자 12px(2026-11-29 사용자 요청) — 코드체도 같은 크기 */
+.tw table,.iocl{font-size:12px}
+.tw code,.iocl code{font-size:12px}
+
+:root{--bg:#f2f4f8;--fg:#141a26;--mute:#667085;--card:#fff;--line:#e1e5ee;--accent:#c75000;--warn-bg:#fff1d6;
+--warn-fg:#7a4a00;--bad:#d92d20;--good:#12805c;--code:#eef1f6;--navy:#0b1220;--or:#fc8000}
+@media (prefers-color-scheme: dark){:root{--bg:#0f1626;--fg:#e4e8f0;--mute:#8c96a8;--card:#151f33;--line:#24314d;
+--accent:#ff9a3c;--warn-bg:#3a2a0c;--warn-fg:#ffd28a;--bad:#ff7b72;--good:#5fbf8f;--code:#1b2740}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+a{color:var(--accent)}
+.xh{background:radial-gradient(ellipse at 75% 40%,#1b2a4a 0,#0b1220 60%);color:#fff}
+.xh .bar{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;letter-spacing:.03em;color:#fff;text-decoration:none}
+.brand img{width:26px;height:26px}.brand i{color:var(--or);font-style:normal}
+.xh nav{display:flex;gap:4px;overflow-x:auto;min-width:0}
+.xh nav a{color:#aab5cc;text-decoration:none;padding:4px 11px;border-radius:999px;font-size:13px;white-space:nowrap}
+.xh nav a.on{background:rgba(252,128,0,.16);color:#ffb066}
+.xh em{font-style:normal;background:var(--or);color:#1a0d00;border-radius:999px;padding:0 6px;margin-left:4px;font-size:11px;font-weight:700}
+.xq{margin-left:auto}
+.bar .sp{margin-left:auto}
+.xq input{background:#13203a;border:1px solid #2a3a5c;color:#fff;border-radius:999px;padding:4px 12px;width:210px}
+.xh .sw{color:#c9d2e3;text-decoration:none;font-size:13px;white-space:nowrap}
+.idx{color:#8794ad;font-size:12px;white-space:nowrap}.idx .mute{display:none}
+.hero{max-width:1200px;margin:0 auto;padding:6px 16px 26px;display:grid;grid-template-columns:1fr minmax(0,470px);gap:20px;
+align-items:center}
+.hero h2{font-size:28px;line-height:1.35;margin:0 0 16px;color:#fff}.hero h2 b{color:var(--or)}
+.hero p{color:#9aa6bf;margin:0 0 14px}
+.hero p.tagline{font-size:14px;letter-spacing:.01em;color:#c9d2e3;margin:0 0 10px;white-space:nowrap}.hero p.tagline b{color:var(--or)}
+.bigq{display:flex;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 0 0 4px rgba(252,128,0,.18)}
+.bigq input{flex:1;border:0;border-radius:0;padding:11px 14px;background:#fff;color:#141a26;min-width:0}
+.bigq button{border:0;border-radius:0;background:var(--or);color:#1a0d00;font-weight:700;padding:0 18px}
+.samples{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:#9aa6bf}
+.samples span{color:#6f7d99}.samples a{color:#ffb066;text-decoration:none}.samples a:hover{text-decoration:underline}
+.chips{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.chips a{font:12px ui-monospace,Menlo,monospace;color:#c9d2e3;border:1px solid #2a3a5c;border-radius:999px;padding:2px 10px;text-decoration:none}
+.mapbox{background:rgba(255,255,255,.02);border:1px solid #22314f;border-radius:12px;padding:6px}
+.mapbox .cap{font-size:12px;color:#8794ad;padding:2px 8px}.mapbox .cap b{color:#ffb066;font-weight:600}
+.mapbox .none{color:#8794ad;padding:40px 12px;text-align:center}
+main{padding:16px 16px 40px;max-width:1200px;margin:0 auto}
+h1{font-size:20px;margin:6px 0 12px}h2{font-size:15px;margin:22px 0 8px}
+.tw,.card,.iocl{border-radius:10px;box-shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08)}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px}
+.kp div{background:var(--card);border-radius:10px;padding:12px 16px;box-shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08)}
+.kp b{display:block;font:700 24px ui-monospace,Menlo,monospace}.kp b.or{color:var(--accent)}.kp span{color:var(--mute);font-size:12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.badge,button.mini{border-radius:999px}
+.sev-critical{background:#fee4e2;color:#d92d20;border-color:transparent}
+.sev-high{background:#fff0e0;color:#c75000;border-color:transparent}
+.rounds{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.rounds a{padding:2px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:12px;color:var(--mute)}
+.rounds a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+tr.closed td{opacity:.55}
+section[id^="cat-"]{scroll-margin-top:12px}section[id^="cat-"] h3{margin:18px 0 6px}
+.pv{font-size:12px;line-height:1.5;overflow-wrap:anywhere}.pv .k{font-weight:600}.pv+.pv{border-top:1px dashed var(--line)}
+.mapcard{background:var(--navy);border-radius:12px;padding:8px;margin:0 0 16px}
+.cmap{width:100%;height:auto;display:block}
+.maphint{display:none;margin:-10px 0 14px;font-size:12px}
+.cmap .e{stroke:#fc8000;stroke-opacity:.4;stroke-width:1}.cmap .e.x{stroke-dasharray:3 3;stroke-opacity:.25}
+.cmap circle{fill:#fc8000;stroke:#ffb066;stroke-width:1}
+.cmap .n-case circle{fill:#fff;stroke:#fc8000;stroke-width:3}
+.cmap .n-cat.dim circle{fill:#3a4660;stroke:#56627c}
+.cmap .n-ioc circle{fill:#13203a;stroke:#fc8000;stroke-width:2}
+.cmap .n-manual circle,.cmap .n-more circle{fill:#13203a;stroke:#8794ad;stroke-dasharray:2 2}
+.cmap .sev-critical circle{fill:#ff5a4e;stroke:#ffb4ad}
+.cmap .sev-medium circle,.cmap .sev-low circle,.cmap .sev-info circle{fill:#8794ad;stroke:#c9d2e3}
+.cmap text{fill:#c9d2e3;font:12px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.cmap .n-case text{fill:#fff;font-weight:700;font-size:14px}
+.cmap .lb{fill:#8794ad}
+.cmap a:hover circle{stroke:#fff;stroke-width:2}
+body.lg{background:radial-gradient(ellipse at 70% 30%,#1b2a4a 0,#0b1220 65%);color:#fff;min-height:100vh}
+.lgm{max-width:440px;margin:14vh auto 0;padding:16px}
+.lgm .brand{font-size:24px}.lgm .brand img{width:40px;height:40px}
+.lgm .sub{color:#9aa6bf;margin:6px 0 20px}
+.lgm .card{color:var(--fg)}
+@media (max-width:700px){.mapcard{overflow-x:auto}.mapcard .cmap{width:760px;max-width:none}.maphint{display:block}}
+@media (max-width:700px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:repeat(2,1fr)}
+.xq{margin-left:0;width:100%}.xq input{width:100%}.hero h2{font-size:22px}.hero p.tagline{white-space:normal;font-size:12px}}
+</style></head><body><header class="xh"><div class="bar"><a class="brand" href="../../"><span><i>C</i>yberT<span class="dt">ı</span>ssue</span></a><nav><a href="../../">홈</a><a href="../../cases/" class="on">Case</a><a href="../../notes/">Note</a><a href="../../iocs/">IoC</a><a href="../../search/">검색</a></nav><form class="xq" method="get" action="../../search/"><input type="search" name="q" placeholder="IoC·Case·행위자 검색" aria-label="검색"></form></div></header><main><h1>전북은행 모바일 웹 비대면 상품가입 서버 해킹, 고객·직원 467명 정보 유출(2026-11-24)</h1><p class="mute">공개 정보로 모은 이 사건의 자료입니다. 내부 수집 경로와 일부 값은 가렸습니다.</p><div class="card grid"><span>종류 사건</span><span>전북은행 모바일 웹 비대면 상품가입 서버 해킹, 고객·직원 467명 정보 유출(2026-11-24)</span><span>회차 1</span><span>노트 1편</span></div><div class="mapcard"><svg class="cmap" viewBox="0 0 900 460" role="img" aria-label="Case Map jbbank-breach"><line class="e" x1="450" y1="230" x2="450" y2="105"/><line class="e" x1="450" y1="230" x2="598.5" y2="141.6"/><line class="e" x1="450" y1="230" x2="660" y2="230"/><line class="e" x1="660" y1="230" x2="740" y2="230"/><line class="e" x1="450" y1="230" x2="598.5" y2="318.4"/><line class="e" x1="598.5" y1="318.4" x2="655.1" y2="367.9"/><line class="e" x1="450" y1="230" x2="450" y2="355"/><line class="e" x1="450" y1="355" x2="450" y2="425"/><line class="e" x1="450" y1="230" x2="301.5" y2="318.4"/><line class="e" x1="301.5" y1="318.4" x2="244.9" y2="367.9"/><line class="e" x1="450" y1="230" x2="240" y2="230"/><line class="e" x1="450" y1="230" x2="301.5" y2="141.6"/><line class="e" x1="301.5" y1="141.6" x2="224.6" y2="107.3"/><line class="e" x1="301.5" y1="141.6" x2="267.5" y2="78.5"/><line class="e x" x1="740" y1="230" x2="450" y2="105"/><line class="e x" x1="740" y1="230" x2="598.5" y2="141.6"/><a href="#cat-%EB%8B%A4%ED%81%AC%EC%9B%B9"><g class="n-cat dim"><title>다크웹 · 항목 0</title><circle cx="450" cy="105" r="8"/><text x="450" y="126" text-anchor="middle">다크웹 0</text></g></a><a href="#cat-%ED%85%94%EB%A0%88%EA%B7%B8%EB%9E%A8"><g class="n-cat dim"><title>텔레그램 · 항목 0</title><circle cx="598.5" cy="141.6" r="8"/><text x="598.5" y="162.6" text-anchor="middle">텔레그램 0</text></g></a><a href="#cat-%EB%9E%9C%EC%84%AC%EC%9B%A8%EC%96%B4"><g class="n-cat dim"><title>랜섬웨어 · 항목 0</title><circle cx="660" cy="230" r="8"/><text x="660" y="251" text-anchor="middle">랜섬웨어 0</text></g></a><a href="#f-f2"><g class="n-f sev-info"><title>[info] 이 사고의 게재·판매 주장 0건(조회 범위 안) (2026-11-30)</title><circle cx="740" cy="230" r="6"/><text x="750" y="234" text-anchor="start">이 사고의 게재·판매 …</text></g></a><a href="#cat-%EC%9C%A0%EC%B6%9C%20%EA%B3%84%EC%A0%95"><g class="n-cat"><title>유출 계정 · 항목 1</title><circle cx="598.5" cy="318.4" r="8.6"/><text x="598.5" y="340" text-anchor="middle">유출 계정 1</text></g></a><a href="#f-f3"><g class="n-f sev-medium"><title>[medium] 인포스틸러 기록 — 고객 기기 308대, 로그인 URL 74종 (2026-11-30)</title><circle cx="655.1" cy="367.9" r="6"/><text x="665.1" y="371.9" text-anchor="start">인포스틸러 기록 — 고…</text></g></a><a href="#cat-%EC%BD%94%EB%93%9C%20%EB%85%B8%EC%B6%9C"><g class="n-cat"><title>공개 코드 언급 · 항목 304</title><circle cx="450" cy="355" r="18"/><text x="450" y="386" text-anchor="middle">공개 코드 언급 304</text></g></a><a href="#f-f5"><g class="n-f sev-info"><title>(비공개)</title><circle cx="450" cy="425" r="6"/><text x="450" y="444" text-anchor="middle">(비공개)</text></g></a><a href="#cat-%EC%9D%B8%ED%94%84%EB%9D%BC"><g class="n-cat"><title>인프라 · 항목 42</title><circle cx="301.5" cy="318.4" r="11.7"/><text x="301.5" y="343.1" text-anchor="middle">인프라 42</text></g></a><a href="#f-f4"><g class="n-f sev-info"><title>(비공개)</title><circle cx="244.9" cy="367.9" r="6"/><text x="234.9" y="371.9" text-anchor="end">(비공개)</text></g></a><a href="#cat-%EB%89%B4%EC%8A%A4%C2%B7%EB%AC%B8%EC%84%9C"><g class="n-cat"><title>뉴스·문서 · 항목 45</title><circle cx="240" cy="230" r="11.8"/><text x="240" y="254.8" text-anchor="middle">뉴스·문서 45</text></g></a><g class="n-manual"><title>근거 파일로 소스와 이을 수 없는 발견</title><circle cx="301.5" cy="141.6" r="9"/><text x="301.5" y="163.6" text-anchor="middle">직접 입력 2</text></g><a href="#f-f1"><g class="n-f sev-medium"><title>[medium] 모바일 웹 비대면 상품가입 서버 공격으로 고객·직원 467명 정보 유출 (2026-11-30)</title><circle cx="224.6" cy="107.3" r="6"/><text x="214.6" y="111.3" text-anchor="end">모바일 웹 비대면 상품…</text></g></a><a href="#f-f6"><g class="n-f sev-info"><title>[info] 은행권 연쇄 사고(10월 ARTEX 보도)와의 연결 미확인 (2026-11-30)</title><circle cx="267.5" cy="78.5" r="6"/><text x="257.5" y="82.5" text-anchor="end">은행권 연쇄 사고(10…</text></g></a><g class="n-case"><title>전북은행 모바일 웹 비대면 상품가입 서버 해킹, 고객·직원 467명 정보 유출(2026-11-24) (jbbank-breach)</title><circle cx="450" cy="230" r="22"/><text x="450" y="200" text-anchor="middle">jbbank-breach</text></g></svg></div><p class="maphint mute">← 지도를 옆으로 밀어 보세요 →</p><h2>노트</h2><ul><li><a href="https://cybertissue.ai/2026/11/30/jbbank-breach/" rel="noreferrer">전북은행 비대면 가입 서버 해킹 — 467명 유출 뒤 공개 정보로 본 위험</a> <span class="mute">2026-12-01</span></li></ul><h2 id="findings">발견</h2><div class="tw"><table><thead><tr><th>회차</th><th>심각도</th><th>제목</th></tr></thead><tbody><tr id="f-f1"><td>2026-11-30</td><td><span class="badge sev-medium">medium</span></td><td>모바일 웹 비대면 상품가입 서버 공격으로 고객·직원 467명 정보 유출</td></tr><tr id="f-f2"><td>2026-11-30</td><td><span class="badge sev-info">info</span></td><td>이 사고의 게재·판매 주장 0건(조회 범위 안)</td></tr><tr id="f-f3"><td>2026-11-30</td><td><span class="badge sev-medium">medium</span></td><td>인포스틸러 기록 — 고객 기기 308대, 로그인 URL 74종</td></tr><tr id="f-f4"><td><span class="mute">공개 자료에서는 볼 수 없습니다</span></td><td><span class="mute">공개 자료에서는 볼 수 없습니다</span></td><td><span class="mute">공개 자료에서는 볼 수 없습니다</span></td></tr><tr id="f-f5"><td><span class="mute">공개 자료에서는 볼 수 없습니다</span></td><td><span class="mute">공개 자료에서는 볼 수 없습니다</span></td><td><span class="mute">공개 자료에서는 볼 수 없습니다</span></td></tr><tr id="f-f6"><td>2026-11-30</td><td><span class="badge sev-info">info</span></td><td>은행권 연쇄 사고(10월 ARTEX 보도)와의 연결 미확인</td></tr></tbody></table></div><h2 id="results">자료</h2><section id="cat-다크웹"><h3>다크웹 <span class="mute">자료 0건</span></h3><p class="mute">공개 자료에서는 볼 수 없습니다</p></section><section id="cat-텔레그램"><h3>텔레그램 <span class="mute">자료 0건</span></h3><p class="mute">공개 자료에서는 볼 수 없습니다</p></section><section id="cat-랜섬웨어"><h3>랜섬웨어 <span class="mute">자료 0건</span></h3><p class="mute">공개 자료에서는 볼 수 없습니다</p></section><section id="cat-유출 계정"><h3>유출 계정 <span class="mute">자료 1건</span></h3><p class="mute">공개 자료에서는 볼 수 없습니다</p></section><section id="cat-코드 노출"><h3>공개 코드 언급 <span class="mute">자료 304건</span></h3><p class="mute">공개 자료에서는 볼 수 없습니다</p></section><section id="cat-인프라"><h3>인프라 <span class="mute">자료 42건</span></h3><p class="mute">공개 자료에서는 볼 수 없습니다</p></section><section id="cat-뉴스·문서"><h3>뉴스·문서 <span class="mute">자료 45건</span></h3><div class="tw"><table><thead><tr><th>제목</th><th>주소</th></tr></thead><tbody><tr><td>파이낸셜뉴스</td><td>https://www.fnnews.com/news/202611271653094732</td></tr><tr><td>CBS 노컷뉴스</td><td>https://nocutnews.co.kr/news/6613546</td></tr><tr><td>매일일보</td><td>https://www.m-i.kr/news/articleView.html?idxno=2024481</td></tr><tr><td>주간경향(10월 은행권 사고 배경)</td><td>https://weekly.khan.co.kr/article/202610120600021</td></tr></tbody></table></div></section><h2 id="iocs">IoC</h2><h3>위협 IoC <span class="mute">0건</span></h3><p class="mute">공개 자료에서는 볼 수 없습니다</p><h3>자산 IoC <span class="mute">0건</span></h3><p class="mute">공개 자료에서는 볼 수 없습니다</p></main></body></html>

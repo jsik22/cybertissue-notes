@@ -1,0 +1,125 @@
+/* 공개 사이트 검색(서비스페이지 4단계, 2026-12-02). 공개 /search/ 페이지에만 실린다.
+   search.json은 내보내기(tools/svc_export.py)가 가린 묶음과 게시 장부로만 만든다.
+   자료와 검색어는 textContent로만 그린다(HTML로 해석하지 않는다). 외부 라이브러리 없음. */
+"use strict";
+
+function norm(s) {
+  return String(s === null || s === undefined ? "" : s).toLowerCase();
+}
+
+function searchIndex(data, q, limit) {
+  limit = limit || 50;
+  var t = norm(q).trim();
+  var out = { cases: [], notes: [], findings: [], iocs: [] };
+  if (!t) {
+    return out;
+  }
+  function has() {
+    for (var i = 0; i < arguments.length; i++) {
+      if (norm(arguments[i]).indexOf(t) !== -1) {
+        return true;
+      }
+    }
+    return false;
+  }
+  function pick(list, key, test) {
+    (list || []).forEach(function (x) {
+      if (out[key].length < limit && test(x)) {
+        out[key].push(x);
+      }
+    });
+  }
+  pick(data.cases, "cases", function (c) { return has(c.id, c.name); });
+  pick(data.notes, "notes", function (n) { return has(n.title); });
+  pick(data.findings, "findings", function (f) { return has(f.title); });
+  pick(data.iocs, "iocs", function (i) { return has(i.value); });
+  return out;
+}
+
+function el(tag, text, attrs) {
+  var e = document.createElement(tag);
+  if (text !== null && text !== undefined) {
+    e.textContent = String(text);
+  }
+  Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+  return e;
+}
+
+function caseHref(id) {
+  return "../cases/" + encodeURIComponent(id) + "/";
+}
+
+function table(heads, rows) {
+  var box = el("div", null, { "class": "tw" });
+  var tb = el("table");
+  var hr = el("tr");
+  heads.forEach(function (h) { hr.appendChild(el("th", h)); });
+  var th = el("thead");
+  th.appendChild(hr);
+  tb.appendChild(th);
+  var body = el("tbody");
+  rows.forEach(function (cells) {
+    var tr = el("tr");
+    cells.forEach(function (c) {
+      var td = el("td");
+      td.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+  tb.appendChild(body);
+  box.appendChild(tb);
+  return box;
+}
+
+function section(root, title, heads, rows) {
+  root.appendChild(el("h2", title));
+  root.appendChild(rows.length ? table(heads, rows) : el("p", "없음", { "class": "mute" }));
+}
+
+function render(data, q) {
+  var res = document.getElementById("res");
+  var sum = document.getElementById("sum");
+  while (res.firstChild) {
+    res.removeChild(res.firstChild);
+  }
+  if (!q.trim()) {
+    sum.textContent = "공개 Case·Note·발견·IoC에서 찾습니다.";
+    return;
+  }
+  var r = searchIndex(data, q);
+  sum.textContent = "결과: Case " + r.cases.length + " · Note " + r.notes.length + " · 발견 " + r.findings.length +
+    " · IoC " + r.iocs.length;
+  section(res, "Case", ["Case", "이름"], r.cases.map(function (c) {
+    return [el("a", c.id, { href: caseHref(c.id) }), c.name || "공개 자료에서는 볼 수 없습니다"];
+  }));
+  section(res, "Note", ["게시", "제목"], r.notes.map(function (n) {
+    var url = String(n.url || "");
+    return [String(n.published || "").slice(0, 10), url.indexOf("https://") === 0 ? el("a", n.title, { href: url }) : String(n.title)];
+  }));
+  section(res, "발견", ["심각도", "제목", "Case"], r.findings.map(function (f) {
+    return [String(f.severity), el("a", f.title, { href: caseHref(f["case"]) + "#f-" + encodeURIComponent(f.id) }),
+      el("a", f["case"], { href: caseHref(f["case"]) })];
+  }));
+  section(res, "IoC", ["유형", "값", "Case"], r.iocs.map(function (i) {
+    return [String(i.type), el("code", i.value), el("a", i["case"], { href: caseHref(i["case"]) })];
+  }));
+}
+
+if (typeof document !== "undefined") {
+  document.addEventListener("DOMContentLoaded", function () {
+    var q = new URLSearchParams(window.location.search).get("q") || "";
+    var input = document.getElementById("q");
+    if (input) {
+      input.value = q;
+    }
+    fetch("search.json")
+      .then(function (r) { return r.json(); })
+      .then(function (d) { render(d, q); })
+      .catch(function () { document.getElementById("sum").textContent = "검색 자료를 읽지 못했습니다."; });
+  });
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { searchIndex: searchIndex };
+}

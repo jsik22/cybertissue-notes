@@ -1,11 +1,11 @@
-{%- comment -%} minima header를 덮어쓴다(2026-11-23 디자인 B). 검은 바, 지구본 아이콘(2026-11-28, 새 로고에서 따옴) + 사이트 이름, 오른쪽 메뉴. 2026-12-02 4단계: 메뉴를 서비스페이지와 같게(소개·RSS는 바닥글). {%- endcomment -%}
+{%- comment -%} minima header를 덮어쓴다(2026-11-23 디자인 B). 검은 바, 지구본 아이콘(2026-11-28, 새 로고에서 따옴) + 사이트 이름, 오른쪽 메뉴. 2026-12-02 4단계: 메뉴·로고·바 모양을 서비스페이지와 같게(소개·RSS는 바닥글, 글 페이지는 Note 켬). {%- endcomment -%}
 <header class="site-header" role="banner">
   <div class="wrapper bar">
-    <a class="site-title" rel="author" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
+    <a class="site-title" rel="author" href="{{ "/" | relative_url }}"><span><i>C</i>yberT<span class="dt">ı</span>ssue</span></a>
     <nav class="site-nav">
       <a class="page-link" href="{{ "/" | relative_url }}">홈</a>
       <a class="page-link" href="{{ "/cases/" | relative_url }}">Case</a>
-      <a class="page-link" href="{{ "/notes/" | relative_url }}">Note</a>
+      <a class="page-link{% if page.layout == 'post' %} on{% endif %}" href="{{ "/notes/" | relative_url }}">Note</a>
       <a class="page-link" href="{{ "/iocs/" | relative_url }}">IoC</a>
       <a class="page-link" href="{{ "/search/" | relative_url }}">검색</a>
     </nav>

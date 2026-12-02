@@ -20,37 +20,46 @@ $mono: "SF Mono", Menlo, Consolas, monospace;
 
 body { -webkit-font-smoothing: antialiased; }
 
-// ── 상단 바 ──
+// ── 상단 바(2026-12-02: 서비스 페이지와 같은 바 — 남색 그라데이션, 지구본 + CyberTissue(C·i 점 주황), 둥근 메뉴, 폭 1200px) ──
 .site-header {
-  background: $ink;
+  background: radial-gradient(ellipse at 75% 40%, #1b2a4a 0, #0b1220 60%);
   border-top: 0;
   border-bottom: 0;
   min-height: 56px;
 }
 .site-header .bar::after { display: none; } // minima clearfix가 flex 항목이 되어 메뉴를 가운데로 미는 것을 막는다
-.site-header .bar {
+.site-header .wrapper.bar {
+  max-width: 1200px;
+  box-sizing: border-box;
+  padding: 0 16px;
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  justify-content: flex-start;
   align-items: center;
+  gap: 8px 14px;
   min-height: 56px;
 }
 .site-title, .site-title:visited {
   display: flex;
   align-items: center;
+  gap: 8px;
   float: none;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.1px;
+  letter-spacing: .03em;
   color: #ffffff;
   margin: 0;
+  &:hover { text-decoration: none; }
+  i { color: #fc8000; font-style: normal; }
+  .dt { display: inline-block; position: relative; line-height: 1; }
+  .dt::after { content: "i"; position: absolute; left: 0; top: 0; color: #fc8000; clip-path: inset(0 0 69% 0); }
 }
 .site-title::before {
   content: "";
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   background: url("globe.png") center / contain no-repeat;
-  margin-right: 10px;
 }
 .site-nav {
   float: none;
@@ -59,12 +68,18 @@ body { -webkit-font-smoothing: antialiased; }
   background: none;
   border: 0;
   padding: 0;
+  display: flex;
+  gap: 4px;
   .page-link {
-    color: #8a909c;
-    font-size: 14px;
-    margin-left: 20px;
-    line-height: 1;
+    color: #aab5cc;
+    font-size: 13px;
+    margin-left: 0;
+    padding: 4px 11px;
+    border-radius: 999px;
+    line-height: 1.4;
+    white-space: nowrap;
     &:hover { color: #ffffff; text-decoration: none; }
+    &.on { background: rgba(252, 128, 0, .16); color: #ffb066; }
   }
 }
 
@@ -232,7 +247,7 @@ table td:not(:first-child) {
   .post-list > li { grid-template-columns: 1fr; }
   .post-list .post-meta span { display: inline; margin-right: 8px; }
   .post-title { font-size: 21px; }
-  .site-nav .page-link { margin-left: 14px; }
+  .site-nav .page-link { margin-left: 0; }
   // 좁은 화면 표: 둘째 열부터의 '어디서든 끊기'가 가운데 열을 한 글자 폭으로 짜부라뜨린다(2026-11-24 사용자 제보).
   // 단어 단위로 끊고, 칸 여백·글자를 줄이고, 그래도 넘치면 가로 스크롤. 해시 같은 코드는 그대로 아무 데서나 끊는다.
   .post-content table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }

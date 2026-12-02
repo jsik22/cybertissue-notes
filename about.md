@@ -4,7 +4,15 @@ title: 소개
 permalink: /about/
 ---
 
-CyberTissue Notes는 [CyberTissue](https://github.com/jsik22/cybertissue)가 공개 정보만으로 조사한 사이버 위협 이슈를 정리하는 분석 노트입니다. 랜섬웨어 유출 사이트 추적기, 인포스틸러 정보, 공개 보고서, 다크웹 검색엔진 같은 공개 소스를 조회하고, 그 결과에서 조직이 점검할 항목을 뽑습니다.
+CyberTissue는 숨은 노출을 찾는 사이버 위협 인텔리전스 검색 시스템(**Cyber** **T**hreat **I**ntelligence **S**earch **S**ystem for **U**nseen **E**xposure)입니다. 여러 공개 정보에서 사이버 위협 정보를 **검색하고, 수집하고, 가시화**하는 개인 연구 프로젝트입니다.
+
+또한 CyberTissue는 이름에서와 같이 아래 세 가지 주제를 함께 다룹니다.
+
+![CTI — Cyber Threat Intelligence · Tissue — 조직·얽힌 구조·연결 · Issue — 사이버 이슈·사건·동향](/assets/cti-cards.svg)
+
+조직·도메인 관련 공개 정보, 침해·유출 관련 언급, 랜섬웨어 유출 사이트와 공개 채널의 게시물, IP·도메인·해시 등의 IoC를 조사합니다. 목적은 위협을 자동 판정하거나 공격을 수행하는 것이 아니라, **찾은 정보의 출처와 조회 범위를 분명히 하여 연구자가 직접 살펴볼 수 있게 하는 것**입니다.
+
+> **Find it. Surface it.** — 찾고, 보여줍니다. 최종 해석과 판단은 사람의 몫입니다.
 
 글마다 어떤 소스를 조회했고 무엇을 보지 못했는지를 함께 적습니다. 조회 결과가 0건이라는 것은 그 소스에서 찾지 못했다는 뜻이지 위협이 없다는 뜻이 아닙니다. 관찰한 것, 거기서 추론한 것, 불확실한 것을 구분해 씁니다.
 
@@ -12,4 +20,4 @@ CyberTissue Notes는 [CyberTissue](https://github.com/jsik22/cybertissue)가 공
 
 노트에 대한 의견, 사실 오류 지적, 추가 정보는 [cybertissue@proton.me](mailto:cybertissue@proton.me)로 보내 주세요.
 
-글의 라이선스는 [LICENSE](LICENSE.md)를 보세요.
+노트 글은 CC BY 4.0으로 공개합니다. 출처를 밝히면 자유롭게 인용·공유·변형할 수 있으며, 자세한 조건은 [라이선스](LICENSE.md)에서 볼 수 있습니다.

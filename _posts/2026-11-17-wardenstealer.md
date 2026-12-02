@@ -1,17 +1,17 @@
 ---
 layout: post
-title: "Warden Stealer — Claude Code·Codex 토큰을 노리는 인포스틸러, 공개 IOC로 다시 보기"
+title: "Warden Stealer — Claude Code·Codex 토큰을 노리는 인포스틸러, 공개 IoC로 다시 보기"
 date: 2026-11-17
 tags: [wardenstealer, infostealer, ai-agent, claude-code, maas, ioc]
-description: "Warden Stealer는 v1.9부터 AI 코딩 에이전트의 OAuth·API 토큰을 표준 수집한다. 공개 IOC를 abuse.ch 피드와 대조했더니 겹침이 작았고, C2 일부는 11월 중순까지 관측됐다."
+description: "Warden Stealer는 v1.9부터 AI 코딩 에이전트의 OAuth·API 토큰을 표준 수집한다. 공개 IoC를 abuse.ch 피드와 대조했더니 겹침이 작았고, C2 일부는 11월 중순까지 관측됐다."
 sources:
   - {name: "Gen Threat Labs, Warden Stealer: The Rapid Rise of an Infostealer with an Appetite for AI Agent Data (2026-10-08)", url: "https://www.gendigital.com/blog/insights/research/warden-stealer-rust-infostealer-analysis"}
   - {name: "Gen Threat Labs, Infostealers Have Found a New Target: Your AI Agent (2026-09-08)", url: "https://www.gendigital.com/blog/insights/research/infostealers-your-ai-agent"}
   - {name: "SpyCloud Labs, IntelStealers: the infostealers going after AI tokens and AI configuration data (2026-10-30)", url: "https://spycloud.com/blog/infostealers-now-target-ai-tokens-and-api-keys/"}
   - {name: "SOC Prime, Warden Stealer: The Rapid Rise of an Infostealer with an Appetite for AI Agent Data (2026-10-12)", url: "https://socprime.com/active-threats/warden-stealer-the-rapid-rise-of-an-infostealer-with-an-appetite-for-ai-agent-data/"}
   - {name: "Cyber Security News, Hackers Use New Infostealer Malware to Steal ChatGPT, Claude, and Codex Tokens (2026-11-04)", url: "https://cybersecuritynews.com/hackers-use-new-infostealer-malware/"}
-  - {name: "Gen Threat Labs IOC 저장소 (WardenStealer)", url: "https://github.com/gendigitalinc/ioc/tree/master/WardenStealer"}
-excerpt: "Warden Stealer는 v1.9부터 AI 코딩 에이전트의 OAuth·API 토큰을 표준 수집한다. 공개 IOC를 abuse.ch 피드와 대조했더니 겹침이 작았고, C2 일부는 11월 중순까지 관측됐다."
+  - {name: "Gen Threat Labs IoC 저장소 (WardenStealer)", url: "https://github.com/gendigitalinc/ioc/tree/master/WardenStealer"}
+excerpt: "Warden Stealer는 v1.9부터 AI 코딩 에이전트의 OAuth·API 토큰을 표준 수집한다. 공개 IoC를 abuse.ch 피드와 대조했더니 겹침이 작았고, C2 일부는 11월 중순까지 관측됐다."
 updated: 2026-11-19 10:11:25 +0900
 note_kind: "행위자·악성코드"
 ---
@@ -30,7 +30,7 @@ note_kind: "행위자·악성코드"
 | 노리는 데이터 | v1.9(9월 29일 공지)부터 Claude Code, Codex CLI, Cursor, Grok 등 AI 코딩 에이전트 자격 증명 파일 표준 수집 |
 | 규모 | SpyCloud: 8월 3일 이후 이 계열 고유 감염 13만 건 넘게 재수집 |
 | 유포 경로 | 크랙 소프트웨어, 게임 치트, 악성 광고, ClickFix |
-| 공개 IOC | Gen IOC 저장소. abuse.ch 피드와 겹침 작음(해시 21건 중 MalwareBazaar 2건, C2 도메인 50개 중 ThreatFox 21개) |
+| 공개 IoC | Gen IoC 저장소. abuse.ch 피드와 겹침 작음(해시 21건 중 MalwareBazaar 2건, C2 도메인 50개 중 ThreatFox 21개) |
 | C2 활동 | 표본 C2 10개 중 3개가 11월 16일까지 수동 DNS에 관측 |
 
 ## 무슨 일인가
@@ -50,7 +50,7 @@ Warden Stealer는 Rust로 만든 윈도우 인포스틸러로, 구독형 MaaS로
 
 ## CyberTissue로 본 것
 
-- **관찰**<br>Gen이 블로그에 공개한 해시 21건 중 MalwareBazaar에 등록된 것은 2건이었다. 그중 한 건은 MalwareBazaar가 WARDENStealer로, ThreatFox가 Raven Stealer로 분류했다. Gen의 C2 도메인 50개 중 ThreatFox의 WARDENStealer 목록(IOC 598건)에 있는 것은 21개였다.
+- **관찰**<br>Gen이 블로그에 공개한 해시 21건 중 MalwareBazaar에 등록된 것은 2건이었다. 그중 한 건은 MalwareBazaar가 WARDENStealer로, ThreatFox가 Raven Stealer로 분류했다. Gen의 C2 도메인 50개 중 ThreatFox의 WARDENStealer 목록(IoC 598건)에 있는 것은 21개였다.
 
 - **관찰**<br>표본 C2 10개 중 8개는 Cloudflare 뒤에 있었고, 3개는 11월 16일까지 수동 DNS에 관측됐다. 하나는 도메인 500개 이상이 모인 공유 호스팅으로 옮겨 운영자 인프라로 볼 근거가 없다.
 
@@ -72,9 +72,9 @@ Warden Stealer는 Rust로 만든 윈도우 인포스틸러로, 구독형 MaaS로
 
 5. **외주 개발사 점검**<br>외주 개발사가 사내 저장소나 AI 도구 토큰을 갖고 있다면 같은 점검을 요청한다.
 
-## IOC·TTP
+## IoC·TTP
 
-- C2 도메인 일부(Gen 2026-10-08): hroffice[.]work, macfilecloud8[.]com, plainhorizon[.]org, recap-check[.]org, webex-028ue2[.]com, web03-azureupdate[.]com. 전체 목록은 Gen IOC 저장소에 있다.
+- C2 도메인 일부(Gen 2026-10-08): hroffice[.]work, macfilecloud8[.]com, plainhorizon[.]org, recap-check[.]org, webex-028ue2[.]com, web03-azureupdate[.]com. 전체 목록은 Gen IoC 저장소에 있다.
 - 초기 빌드 SHA-256(Gen): 241df5a4ee38658329025152807fcd69b7e40361428000bb56d14cadeb48b437
 - T1055 Process Injection: explorer.exe 주입(Gen)
 - T1539 Steal Web Session Cookie, T1552.001 Credentials In Files(SpyCloud)
@@ -94,7 +94,7 @@ Warden Stealer는 Rust로 만든 윈도우 인포스틸러로, 구독형 MaaS로
 - SpyCloud Labs, IntelStealers: the infostealers going after AI tokens and AI configuration data (2026-10-30)
 - SOC Prime, Warden Stealer: The Rapid Rise of an Infostealer with an Appetite for AI Agent Data (2026-10-12)
 - Cyber Security News, Hackers Use New Infostealer Malware to Steal ChatGPT, Claude, and Codex Tokens (2026-11-04)
-- Gen Threat Labs IOC 저장소 (WardenStealer)
+- Gen Threat Labs IoC 저장소 (WardenStealer)
 
 ---
 이 글은 CyberTissue가 공개 정보만으로 자동 조사한 결과를 사람이 검토해 올린 것입니다. 추적기·게시글의 내용은 주장이며 확정된 사실이 아닙니다. 조사 방법과 도구: https://github.com/jsik22/cybertissue

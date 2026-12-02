@@ -34,7 +34,7 @@ note_kind: "주제"
 | 쓰이는 모델 | 중국 모델 위주, DeepSeek Flash 계열이 가장 많음(FBI·Check Point) |
 | Claude 모델 | 거절 사례가 공개 보고 2건과 우리 실험실에서 모두 확인됨 |
 | 국내 | 10월 국내 금융권 침입에 쓰였다는 CrowdStrike 보고, 같은 인프라를 넓혀 본 Hunt.io 보고 |
-| 공개 탐지 자료 | MalwareMustDie·Theori 룰 묶음, CyberTissue [anti-artex](https://github.com/jsik22/anti-artex)(탐지 룰, IOC 목록) |
+| 공개 탐지 자료 | MalwareMustDie·Theori 룰 묶음, CyberTissue [anti-artex](https://github.com/jsik22/anti-artex)(탐지 룰, IoC 목록) |
 
 ## 무슨 일인가
 
@@ -81,12 +81,12 @@ CyberTissue는 이 도구의 탐지 지문을 만들기 위해 인터넷과 분�
 
 ## 탐지 자료: anti-artex
 
-CyberTissue는 ARTEX 탐지 자료를 [anti-artex](https://github.com/jsik22/anti-artex) 저장소로 공개했다. 여러 보고와 저장소에 흩어진 IOC와 탐지 룰을 직접 확인하고 실측해 한곳에 쌓는 것이 이 저장소의 목표다.
+CyberTissue는 ARTEX 탐지 자료를 [anti-artex](https://github.com/jsik22/anti-artex) 저장소로 공개했다. 여러 보고와 저장소에 흩어진 IoC와 탐지 룰을 직접 확인하고 실측해 한곳에 쌓는 것이 이 저장소의 목표다.
 
 | 항목 | 내용 |
 |---|---|
 | 탐지 룰 | Snort 3·Suricata 룰. ARTEX 도구 UA, 포크 UA, 백도어 콘솔 로그인, 요청 헤더 모양, 사냥용 행동 룰 |
-| IOC | 공개 보고의 지표(IP·도메인·User-Agent 등)에 지금 상태와 권고 조치(차단 검토·사냥·차단 금지 등)를 붙인 목록 |
+| IoC | 공개 보고의 지표(IP·도메인·User-Agent 등)에 지금 상태와 권고 조치(차단 검토·사냥·차단 금지 등)를 붙인 목록 |
 | 시험 | 합성 pcap 회귀 시험 통과(정상 오탐 0). 실험실 캡처(v0.3.15, 최신 변형 두 계열)로 공개 룰 묶음과 비교 |
 
 - **가짜 모델 실측**<br>실제 모델 대신, 정해 둔 도구 호출을 돌려주는 가짜 모델로 ARTEX 엔진을 돌렸다. 표적에 가는 요청은 ARTEX 도구가 만든 실제 트래픽이고, 같은 트래픽을 몇 번이든 재현해 룰을 시험할 수 있다. 모델이 어떤 전술을 고르는지는 재현하지 않는다.
@@ -99,7 +99,7 @@ CyberTissue는 ARTEX 탐지 자료를 [anti-artex](https://github.com/jsik22/ant
 
 - **관찰: ARTEX 기록 프록시는 흔적을 남긴다**<br>요청 기록 기능을 켜면 셸 도구 요청에 프록시용 `Proxy-Connection` 헤더가 남아 표적 서버까지 간다. UA와 상관없는 신호라 anti-artex v0.4.0에 사냥용 룰로 넣었다.
 
-- **관찰: 공개 IOC의 절반은 최근 관측이 없다**<br>가장 잘 정리된 공개 IOC 목록에서도 IP 절반은 제3자 색인에 최근 관측이 없었다. 지금 ARTEX 콘솔이 열린 지표는 모두 그 목록 밖에 있었다. 지금 열린 콘솔 IP는 다른 사람이 가로챌 수 있어 공개 목록에서 뺐다.
+- **관찰: 공개 IoC의 절반은 최근 관측이 없다**<br>가장 잘 정리된 공개 IoC 목록에서도 IP 절반은 제3자 색인에 최근 관측이 없었다. 지금 ARTEX 콘솔이 열린 지표는 모두 그 목록 밖에 있었다. 지금 열린 콘솔 IP는 다른 사람이 가로챌 수 있어 공개 목록에서 뺐다.
 
 - **추론: 일부 공개 지표는 ARTEX가 아니라 운영자 몫이다**<br>위치 조회(db-ip), 웹훅 반출, DNS 콜백 서비스 호출은 ARTEX 내장 지시문과 코드에 없다(관찰). 이 지표들은 운영자가 붙인 프롬프트·도구에서 나온 것으로 보고, 운영자마다 다를 수 있다.
 
@@ -113,7 +113,7 @@ CyberTissue는 ARTEX 탐지 자료를 [anti-artex](https://github.com/jsik22/ant
 
 4. **피해 서버의 외부 조회**<br>FBI는 침투한 서버에서 위치 확인용 `api.db-ip.com` 조회와 `webhook.site`로의 명령 출력 전송을 지표로 들었다. 서버에서 이 두 도메인으로 가는 DNS 질의와 연결을 찾는다.
 
-5. **공개 탐지 자료 함께 쓰기**<br>MalwareMustDie·Theori 룰 묶음과 anti-artex 룰을 탐지 모드로 함께 넣는다. IOC는 권고 조치 열을 보고 쓴다(정상 서비스·CDN 뒤 주소는 막지 않는다). ARTEX 전용 룰이 울리지 않아도 공격이 없다는 뜻은 아니다. 모델이 ARTEX 도구 대신 curl만 쓰면 일반 웹 공격 탐지의 몫이다. MalwareMustDie 룰 4260110은 Suricata 7.0.17에서 로드되지 않아 설정 시험(`suricata -T`)이 실패한다.
+5. **공개 탐지 자료 함께 쓰기**<br>MalwareMustDie·Theori 룰 묶음과 anti-artex 룰을 탐지 모드로 함께 넣는다. IoC는 권고 조치 열을 보고 쓴다(정상 서비스·CDN 뒤 주소는 막지 않는다). ARTEX 전용 룰이 울리지 않아도 공격이 없다는 뜻은 아니다. 모델이 ARTEX 도구 대신 curl만 쓰면 일반 웹 공격 탐지의 몫이다. MalwareMustDie 룰 4260110은 Suricata 7.0.17에서 로드되지 않아 설정 시험(`suricata -T`)이 실패한다.
 
 6. **UA에 기대지 않기**<br>최신 변형은 도구 UA를 브라우저 값으로 바꾼다. TLS를 푸는 지점(WAF·리버스 프록시)에서 요청 헤더 모양을 보는 룰을 함께 쓰고, sqlmap·ffuf 같은 스캐너 기본 UA와 `HeadlessChrome` UA는 일반 웹 공격 탐지로 본다.
 
@@ -124,7 +124,7 @@ CyberTissue는 ARTEX 탐지 자료를 [anti-artex](https://github.com/jsik22/ant
 | 시각(KST) | 내용 |
 |---|---|
 | 11월 21일 15시 | 첫 게시 |
-| 11월 22일 06시 | anti-artex 저장소 공개 내용 반영(탐지 룰·IOC·실험실 실측), 출처 3곳 추가 |
+| 11월 22일 06시 | anti-artex 저장소 공개 내용 반영(탐지 룰·IoC·실험실 실측), 출처 3곳 추가 |
 | 11월 22일 20시 | 최신 변형 두 계열(v0.7.0·v0.3.30) 실험실 실측 결과와 anti-artex 룰 v0.4.0 반영 |
 | 11월 22일 22시 | 탐지 자료 설명을 anti-artex 저장소 기준으로 정리(버전·시험 수치 대신 저장소 참조, 공개 묶음 비교 기준, MalwareMustDie 4260110 로드 실패) |
 

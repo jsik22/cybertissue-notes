@@ -46,9 +46,9 @@ Vortex라는 데이터 갈취 그룹이 2026-11-09 무렵 유출 사이트를 �
 5. Salesforce 등 다른 SaaS의 연결 앱, API 대량 내보내기, 보고서 대량 다운로드 기록을 같은 기간으로 본다.
 6. 갈취 연락이나 게재 주장을 받으면 주장된 파일 수·사이트 이름을 감사 로그와 대조한 뒤 판단한다.
 
-## IOC·TTP
+## IoC·TTP
 
-공개된 IOC는 없다. 아래는 보도와 추적기 게재 설명 기준 분류다.
+공개된 IoC는 없다. 아래는 보도와 추적기 게재 설명 기준 분류다.
 
 - T1078.004 Cloud Accounts, T1087.004 Cloud Account Discovery, T1213.002 SharePoint, T1530 Data from Cloud Storage, T1567 Exfiltration Over Web Service
 

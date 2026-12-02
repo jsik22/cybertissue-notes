@@ -10,6 +10,7 @@ sources:
   - {name: "AlienVault OTX, UAT-12643 펄스 (2026-11-20)", url: "https://otx.alienvault.com/pulse/6b0041b6f254e5321e03a189"}
 excerpt: "Cisco Talos가 공개한 UAT-12643은 Overlord RAT, Good Game 스틸러, 암호화폐 클립보드 탈취기를 쓴다. RAT는 C2 주소를 Solana 블록체인 거래 메모에 숨긴다. 공개 자료와 점검 항목을 정리했다."
 updated: 2026-11-20 23:25:40 +0900
+note_kind: "행위자·악성코드"
 ---
 
 > 최근 업데이트(11월 20일 23시): 첫 게시. 지난 기록은 글 끝 [업데이트 기록](#업데이트-기록)에 있다.

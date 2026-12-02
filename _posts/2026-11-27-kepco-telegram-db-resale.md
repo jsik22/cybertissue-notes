@@ -17,6 +17,7 @@ sources:
   - {name: "Daily Security Review, Group-IB Exposes Five Brokers Fabricating Breach Alerts From Old Leaks (2026-05-22)", url: "https://dailysecurityreview.com/cyber-security/group-ib-exposes-five-brokers-fabricating-breach-alerts-from-old-leaks/"}
 excerpt: "한전 유출 고객정보를 건당 500원에 판다는 텔레그램 판매자가 보도됐다. 방송 화면과 불법 DB 유통 시장의 관행을 대조하면, 기존 DB를 한전 이름으로 다시 포장했을 가능성이 높다."
 updated: 2026-11-27 14:09:09 +0900
+note_kind: "사건"
 ---
 
 **목차**

@@ -11,6 +11,7 @@ sources:
   - {name: "WatchGuard Ransomware Tracker — VORTEX", url: "https://www.watchguard.com/wgrd-security-hub/ransomware-tracker/vortex"}
 excerpt: "11월 유출 사이트를 연 Vortex가 미국 의료기관 등을 게재했다. 게재 설명과 피해 기관 성명은 계정 몇 개를 통한 Microsoft 365 파일 반출을 가리킨다. 공개 자료와 점검 항목을 정리했다."
 updated: 2026-11-30 07:30:05 +0900
+note_kind: "행위자·악성코드"
 ---
 
 ## 무슨 일인가

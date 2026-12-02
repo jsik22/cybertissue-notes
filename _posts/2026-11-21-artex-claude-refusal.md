@@ -15,6 +15,7 @@ sources:
   - {name: "Theori, aipt-detections (2026-10-12)", url: "https://github.com/theori-io/aipt-detections"}
 excerpt: "FBI FLASH가 경고한 AI 자율 침투 도구 ARTEX의 현황, Claude 모델 거절 실험, 최신 변형 두 계열의 실험실 실측을 정리했다. UA를 무작위로 바꾸는 변형은 공개 UA 룰을 피했고, 요청 헤더 모양을 보는 anti-artex 룰이 잡았다."
 updated: 2026-11-22 22:01:38 +0900
+note_kind: "주제"
 ---
 
 > 최근 업데이트(11월 22일 20시): 현장에서 쓰이는 최신 ARTEX 변형 두 계열을 실험실에서 실측했다. 도구 UA를 무작위 브라우저 값으로 바꾸는 계열에는 공개 UA 룰이 거의 걸리지 않았고, 요청 헤더 모양을 보는 anti-artex 룰이 도구 요청을 모두 잡았다. 결과는 anti-artex 룰 v0.4.0에 반영했다. 지난 기록은 글 끝 [업데이트 기록](#업데이트-기록)에 있다.

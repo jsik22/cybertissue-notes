@@ -11,6 +11,7 @@ sources:
   - {name: "AlienVault OTX, Camera Management Software Compromise 펄스", url: "https://otx.alienvault.com/pulse/6ae0cc28c4875a80ccd6b804"}
 excerpt: "국내 업체의 CCTV·DVR 관리 소프트웨어(CMS.exe)를 기점으로 한 침투를 Huntress와 ASEC가 각각 보고했다. 두 보고서가 같은 C2를 가리키는지 대조하고 점검 항목을 정리했다."
 updated: 2026-11-30 07:30:15 +0900
+note_kind: "사건"
 ---
 
 ## 무슨 일인가

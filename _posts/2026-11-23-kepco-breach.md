@@ -14,6 +14,7 @@ sources:
   - {name: "IDTechWire, KEPCO leak allegations include facial data for 408 employees (2026-10-19)", url: "https://idtechwire.com/kepco-leak-allegations-include-facial-data-for-408-employees/"}
 excerpt: "한전이 한전ON·SRM 침해로 152만 명분 유출을 공식 확인했다. DarkForums에는 조달·협력사 데이터와 전기요금 고객 데이터 판매글이 올라왔고, 공식 유출 데이터와 같은지는 확인되지 않았다."
 updated: 2026-11-23 18:13:06 +0900
+note_kind: "사건"
 ---
 
 **목차**

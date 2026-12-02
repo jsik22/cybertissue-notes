@@ -12,7 +12,7 @@ minima post를 덮어쓴다(2026-11-23 디자인 B). 글 머리: 분류 표시, 
     {%- if page.series %}
     <div class="post-kicker">연재 · {{ page.date | date: date_format }}</div>
     {%- else %}
-    <div class="post-kicker">분석 노트 · {{ page.date | date: date_format }}</div>
+    <div class="post-kicker">{{ page.note_kind | default: "분석 노트" | escape }} · {{ page.date | date: date_format }}</div>
     {%- endif %}
     <h1 class="post-title p-name" itemprop="name headline">{% if page.series %}{{ page.series | escape }} {{ page.part }}편 — {% endif %}{{ page.title | escape }}</h1>
     <p class="post-meta">

@@ -68,32 +68,28 @@ td.nw,.nw{white-space:nowrap}
 .card .t{font-weight:600}
 form.inline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
 form.inline input[name="memo"]{flex:1 1 24em;min-width:12em}
-/* 결정 대기 흐름 — 단계 진행 막대(2026-12-02 시안 A) */
-.stp{display:flex;align-items:flex-start;overflow-x:auto;padding:6px 2px 4px}
-.stp .st{flex:0 0 auto;width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--fg);
-text-align:center}
-.stp .st b{font-size:13px;font-weight:600}.stp .st small{font-size:11px;color:var(--mute)}
-.stp .o{width:46px;height:46px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
-font:700 15px ui-monospace,Menlo,monospace;background:#f0f2f6;color:#8a93a5}
-.stp .st.h .o{background:var(--card);border:2px solid var(--accent);color:var(--accent)}
-.stp .st.done .o{background:#0b1220;color:#fff}
-.stp a.st:hover .o{box-shadow:0 0 0 3px rgba(199,80,0,.18)}.stp .st.sel .o{box-shadow:0 0 0 3px var(--accent)}.stp .st.sel b{color:var(--accent)}
-.stp .gate{width:124px}
-.stp .g{height:46px;padding:0 12px;border-radius:12px;box-sizing:border-box;display:flex;align-items:center;gap:6px;background:var(--warn-bg);
-border:1px solid #f3c9a5;color:var(--warn-fg);font-size:13px;font-weight:700;white-space:nowrap}
-.stp .ln{flex:1 1 24px;min-width:24px;display:flex;flex-direction:column;align-items:center;padding-top:12px}
-.stp .ln::after{content:"";display:block;width:100%;height:2px;margin-top:2px;background:#c9d1df}
-.stp .ln i{font:11px ui-monospace,Menlo,monospace;font-style:normal;color:var(--mute)}
-.stp .ln.p::after{height:3px;background:var(--accent)}.stp .ln.p i{color:var(--accent);font-weight:700}
-.stp .br{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;font-size:11px;color:var(--mute)}
-.stp .bo{color:var(--mute);text-decoration:none;white-space:nowrap}.stp a.bo{text-decoration:underline dotted}
-.stp .bo.p,.stp .bo.sel{color:var(--accent);font-weight:700}
-.stl{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--mute)}
-.stl span{display:flex;align-items:center;gap:6px}
-.stl .k{display:inline-block;width:12px;height:12px;border-radius:50%;box-sizing:border-box;background:#f0f2f6}
-.stl .k.h{background:var(--card);border:2px solid var(--accent)}
-.stl .k.g{width:18px;border-radius:4px;background:var(--warn-bg);border:1px solid #f3c9a5}
-.stl .k.p{width:18px;height:3px;border-radius:0;background:var(--accent)}
+/* 결정 대기 흐름 — 다섯 칸(2026-12-02 사용자 시안) */
+.fl{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr);
+align-items:start;overflow-x:auto}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;min-height:118px;min-width:150px}
+.fc .who{font-size:11px;color:var(--dim)}
+.fc .fn{display:block;font-size:15px;font-weight:700;margin:2px 0 6px;color:var(--fg);text-decoration:none}
+.fc .fn:hover{text-decoration:underline}
+.fc .num{font:700 28px/1 ui-monospace,Menlo,monospace}
+.fc .unit{font-size:13px;font-weight:600;color:var(--mute);margin-left:4px}
+.fc .sub{color:var(--mute);margin-top:6px;font-size:12px}.fc .sub a{color:var(--mute)}
+.fc.me{border:2px solid var(--accent);padding:11px 11px 9px}.fc.me .who{color:var(--accent);font-weight:700}
+.fc.me.wait{background:#fff3ea}
+.fc.sel{box-shadow:0 0 0 3px rgba(199,80,0,.18)}
+.fc .out{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px}
+.fc .bo{color:var(--fg);text-decoration:none;white-space:nowrap}.fc .bo b{font-family:ui-monospace,Menlo,monospace}
+.fc .bo.p,.fc .bo.sel{color:var(--accent);font-weight:700}
+.fc .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:#eef1f6;color:var(--mute);margin-top:8px}
+.fc .tag.in{background:#e8f3ee;color:var(--good)}
+.fa{display:flex;flex-direction:column;align-items:center;justify-content:center;height:118px;color:var(--dim)}
+.fa i{font-style:normal;font-size:18px;line-height:1}.fa b{font:600 12px ui-monospace,Menlo,monospace;color:var(--mute)}
+.fa.p,.fa.p b{color:var(--accent)}
+.fnote{color:var(--mute);font-size:12px;margin:12px 0 0}.fnote b{color:var(--fg)}
 .tl{list-style:none;margin:0;padding:0}.tl li{position:relative;padding:0 0 12px 22px}
 .tl li::before{content:"";position:absolute;left:5px;top:6px;width:8px;height:8px;border-radius:50%;background:#c75000}
 .tl li::after{content:"";position:absolute;left:8px;top:16px;bottom:0;width:2px;background:#f3c9a5}

@@ -30,7 +30,7 @@ note_kind: "행위자·악성코드"
 | 노리는 데이터 | v1.9(9월 29일 공지)부터 Claude Code, Codex CLI, Cursor, Grok 등 AI 코딩 에이전트 자격 증명 파일 표준 수집 |
 | 규모 | SpyCloud: 8월 3일 이후 이 계열 고유 감염 13만 건 넘게 재수집 |
 | 유포 경로 | 크랙 소프트웨어, 게임 치트, 악성 광고, ClickFix |
-| 공개 IoC | Gen IoC 저장소. abuse.ch 피드와 겹침 작음(해시 21건 중 MalwareBazaar 2건, C2 도메인 50개 중 ThreatFox 21개) |
+| 공개 IoC | Gen IoC 저장소. abuse.ch와 겹침 작음(해시 21건 중 MalwareBazaar 2건, C2 도메인 50개 중 ThreatFox 21개) |
 | C2 활동 | 표본 C2 10개 중 3개가 11월 16일까지 수동 DNS에 관측 |
 
 ## 무슨 일인가
@@ -50,7 +50,7 @@ Warden Stealer는 Rust로 만든 윈도우 인포스틸러로, 구독형 MaaS로
 
 ## CyberTissue로 본 것
 
-- **관찰**<br>Gen이 블로그에 공개한 해시 21건 중 MalwareBazaar에 등록된 것은 2건이었다. 그중 한 건은 MalwareBazaar가 WARDENStealer로, ThreatFox가 Raven Stealer로 분류했다. Gen의 C2 도메인 50개 중 ThreatFox의 WARDENStealer 목록(IoC 598건)에 있는 것은 21개였다.
+- **관찰**<br>Gen이 블로그에 공개한 해시 21건 중 MalwareBazaar에 등록된 것은 2건이었다. 그중 한 건은 MalwareBazaar가 WARDENStealer로, ThreatFox가 Raven Stealer로 분류했다. Gen이 밝힌 C2 도메인 50개 가운데 ThreatFox의 WARDENStealer 목록(IoC 598건)에 있는 것은 21개였다.
 
 - **관찰**<br>표본 C2 10개 중 8개는 Cloudflare 뒤에 있었고, 3개는 11월 16일까지 수동 DNS에 관측됐다. 하나는 도메인 500개 이상이 모인 공유 호스팅으로 옮겨 운영자 인프라로 볼 근거가 없다.
 

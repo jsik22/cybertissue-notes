@@ -271,20 +271,25 @@ color:var(--ct-text-muted);cursor:pointer}
 th{background:var(--ct-surface-2);color:var(--ct-text-muted);font:600 var(--ct-text-xs) var(--ct-font-body);letter-spacing:.06em;
 text-transform:uppercase;padding:var(--ct-space-3) var(--ct-space-4)}
 td{padding:var(--ct-space-3) var(--ct-space-4);border-bottom:1px solid var(--ct-border)}
-.tw tbody tr:hover td{background:var(--ct-surface-2)}
+.tw tbody tr:hover td{background:var(--ct-accent-soft)}
+.tw tbody tr.fxr:hover td{background:none}   /* 세 색 구분(2026-12-04 사용자): 머리글 회색 띠, 마우스 올린 줄 옅은 파랑, 펼친 면은 배경 없음 */
 td a{text-decoration-color:transparent}td a:hover{text-decoration-color:currentColor}
 .cnm{color:var(--ct-text-faint);font-size:var(--ct-text-xs)}
 /* 발견 펼치기(2026-12-03 사용자): ▸(체크 상자)는 제자리에서 펼쳐 화면이 뛰지 않는다. 맵·Cell에서 #f-<id>로 들어오면 :target으로 펼치고,
    둘이 겹치면 ▸가 접는다. 아래 줄에 대상·상세·근거. 스크립트 없음 */
 tr.fxr{display:none}
 tr.fr:not(:target):has(.fxc:checked)+tr.fxr,tr.fr:target:not(:has(.fxc:checked))+tr.fxr{display:table-row}
-tr.fr:not(:target):has(.fxc:checked)+tr.fxr td,tr.fr:target:not(:has(.fxc:checked))+tr.fxr td{background:var(--ct-surface-2)}   /* 펼친 줄만 회색(2026-12-04 사용자) */
 .fxc{display:block;appearance:none;-webkit-appearance:none;width:0;height:0;margin:0;padding:0;border:0;opacity:0}
 tr.fr>td{padding:0}
 .fl{display:block;padding:var(--ct-space-3) var(--ct-space-4);cursor:pointer}
 .fxt{display:inline-block;color:var(--ct-text-faint);transition:transform var(--ct-dur) var(--ct-ease)}
 .fxc:focus-visible+.fl .fxt{outline:2px solid var(--ct-accent);outline-offset:2px;border-radius:2px}
 tr.fr:not(:target):has(.fxc:checked) .fxt,tr.fr:target:not(:has(.fxc:checked)) .fxt{transform:rotate(90deg);color:var(--ct-text)}
+/* 펼친 면은 위 '내용' 줄에 딸린 근거(12-04 사용자): 두 줄 사이 구분선 없이 한 덩어리, 내용 칸에 맞춰 ↳ */
+tr.fr:not(:target):has(.fxc:checked)>td,tr.fr:target:not(:has(.fxc:checked))>td{border-bottom-color:transparent}
+tr.fxr>td{padding-top:0}
+.fxw{display:flex;gap:var(--ct-space-2);align-items:flex-start}
+.fxa{color:var(--ct-accent);font-size:var(--ct-text-sm);line-height:1.5;flex:none}
 .fxd{display:grid;grid-template-columns:3.5em minmax(0,1fr);gap:var(--ct-space-1) var(--ct-space-3);margin:0;font-size:var(--ct-text-sm)}
 .fxd dt{color:var(--ct-text-muted);font-weight:600}.fxd dd{margin:0;overflow-wrap:anywhere}
 .fxd dd a{text-decoration-color:currentColor;text-underline-offset:2px}

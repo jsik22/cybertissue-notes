@@ -1,65 +1,69 @@
 ---
-# minima 2.5.1 위에 CyberTissue 노트 디자인 B(2026-11-23, 흑백 + 강조색 하나, 보고서형). 2026-11-28 로고 교체에 맞춰 강조색 빨강 → 주황를 덮는다
+# minima 2.5.1 위에 CyberTissue 노트 디자인. 2026-12-03 브랜드 키트(Logo A Weave, dev 저장소 docs/design/brand-kit/DESIGN.md)의
+# 색·머리 띠·바닥글로 바꿈 — 서비스페이지와 같은 네이비·시안. 줄바꿈 기준(아래 폭·글꼴·글자 크기·표·코드 여백)은 그대로 둔다.
 ---
 
 // 본문 폭 900px(960 - 여백 30×2), 글자 15px, 글꼴(minima 시스템 글꼴), 표 글자·칸 여백은 예전 그대로 둔다.
 // 줄바꿈 실측 기준(노트 900px)이 이 조건이다. Pretendard로 바꾸면 기존 글 17곳이 어긋나 되돌렸다(2026-11-23).
+// 브랜드 키트 글꼴(Space Grotesk 등)도 같은 이유로 노트 본문에는 쓰지 않는다(2026-12-03).
 $content-width: 960px;
 $base-font-size: 15px;
 $base-line-height: 1.7;
-$text-color: #111111;
-$grey-color: #555555;
-$grey-color-light: #dddddd;
-$brand-color: #111111;
+// 브랜드 키트 토큰 값(색은 여기와 아래 :root에서만 정한다)
+$text-color: #F1F5F9;
+$background-color: #0B1220;
+$brand-color: #F1F5F9;
+$grey-color: #94A3B8;
+$grey-color-light: #1E293B;
+$grey-color-dark: #334155;
 
 @import "minima";
 
-$ink: #111111;
-$accent: #c75000; // 로고 주황(#fc8000)을 흰 바탕 글자 대비 4.5:1 이상이 되게 어둡게 한 색
+:root {
+  --ct-bg: #0B1220; --ct-surface: #111A2E; --ct-surface-2: #16213A; --ct-border: #1E293B; --ct-border-strong: #334155;
+  --ct-text: #F1F5F9; --ct-text-muted: #94A3B8; --ct-text-faint: #64748B;
+  --ct-accent: #22D3EE; --ct-accent-hover: #67E8F9; --ct-accent-soft: rgba(34, 211, 238, .12); --ct-on-accent: #0B1220;
+  --ct-bar-4: #475569;
+  --ct-radius-sm: 6px; --ct-radius-md: 10px; --ct-radius-lg: 16px;
+  color-scheme: dark;
+}
+$ink: var(--ct-text);
 $mono: "SF Mono", Menlo, Consolas, monospace;
 
-body { -webkit-font-smoothing: antialiased; }
+html { background: var(--ct-bg); }
+body { -webkit-font-smoothing: antialiased; background: var(--ct-bg); color: var(--ct-text); }
+a, a:visited { color: var(--ct-text); }
+a:hover { color: var(--ct-accent-hover); }
+:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ct-bg), 0 0 0 4px var(--ct-accent); }
+::selection { background: var(--ct-accent-soft); }
 
-// ── 상단 바(2026-12-02: 서비스 페이지와 같은 바 — 남색 그라데이션, 지구본 + CyberTissue(C·i 점 주황), 둥근 메뉴, 폭 1200px) ──
+// ── 머리 띠(서비스페이지와 같은 모양: 가로 로고, 메뉴 Home·Case·Note·IoC — 지금 위치만 시안 밑줄, 오른쪽 검색) ──
 .site-header {
-  background: radial-gradient(ellipse at 75% 40%, #1b2a4a 0, #0b1220 60%);
+  background: var(--ct-bg);
   border-top: 0;
-  border-bottom: 0;
-  min-height: 56px;
+  border-bottom: 1px solid var(--ct-border);
+  min-height: 64px;
 }
 .site-header .bar::after { display: none; } // minima clearfix가 flex 항목이 되어 메뉴를 가운데로 미는 것을 막는다
 .site-header .wrapper.bar {
   max-width: 1200px;
   box-sizing: border-box;
-  padding: 0 16px;
+  padding: 0 24px;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
   align-items: center;
-  gap: 8px 14px;
-  min-height: 56px;
+  gap: 0 32px;
+  min-height: 64px;
 }
 .site-title, .site-title:visited {
   display: flex;
   align-items: center;
-  gap: 8px;
   float: none;
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: .03em;
-  color: #ffffff;
+  min-height: 64px;
   margin: 0;
   &:hover { text-decoration: none; }
-  i { color: #fc8000; font-style: normal; }
-  .dt { display: inline-block; position: relative; line-height: 1; }
-  .dt::after { content: "i"; position: absolute; left: 0; top: 0; color: #fc8000; clip-path: inset(0 0 69% 0); }
-}
-.site-title::before {
-  content: "";
-  width: 26px;
-  height: 26px;
-  background: url("globe.png") center / contain no-repeat;
+  img { display: block; height: 28px; width: auto; }
 }
 .site-nav {
   float: none;
@@ -69,18 +73,34 @@ body { -webkit-font-smoothing: antialiased; }
   border: 0;
   padding: 0;
   display: flex;
+  flex: 1;
   gap: 4px;
-  .page-link {
-    color: #aab5cc;
-    font-size: 13px;
+  min-width: 0;
+  overflow-x: auto;
+  .page-link, .page-link:visited {
+    color: var(--ct-text-muted);
+    font-size: 15px;
     margin-left: 0;
-    padding: 4px 11px;
-    border-radius: 999px;
+    padding: 19px 12px 17px;
+    border-bottom: 2px solid transparent;
     line-height: 1.4;
     white-space: nowrap;
-    &:hover { color: #ffffff; text-decoration: none; }
-    &.on { background: rgba(252, 128, 0, .16); color: #ffb066; }
+    &:hover { color: var(--ct-text); text-decoration: none; }
+    &.on { color: var(--ct-text); font-weight: 500; border-bottom-color: var(--ct-accent); }
   }
+}
+.site-search input {
+  height: 40px;
+  width: 220px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  background: var(--ct-surface);
+  border: 1px solid var(--ct-border-strong);
+  border-radius: var(--ct-radius-md);
+  color: var(--ct-text);
+  font: inherit;
+  font-size: 13px;
+  &::placeholder { color: var(--ct-text-faint); }
 }
 
 // ── 첫 화면 ──
@@ -91,9 +111,9 @@ body { -webkit-font-smoothing: antialiased; }
   align-items: flex-end;
   gap: 24px;
   padding-bottom: 18px;
-  border-bottom: 2px solid $ink;
+  border-bottom: 1px solid var(--ct-border);
 }
-.hero .lede { margin: 0; color: #555555; font-size: 13px; letter-spacing: 0.5px; }
+.hero .lede { margin: 0; color: var(--ct-text-muted); font-size: 13px; letter-spacing: 0.5px; }
 .hero .logo { width: 460px; max-width: 60%; height: auto; display: block; }
 
 .post-list { margin: 0; list-style: none; }
@@ -103,11 +123,11 @@ body { -webkit-font-smoothing: antialiased; }
   column-gap: 20px;
   padding: 18px 0;
   margin: 0;
-  border-bottom: 1px solid $grey-color-light;
+  border-bottom: 1px solid var(--ct-border);
 }
 .post-list .post-meta {
   font: 12px/1.6 $mono;
-  color: #555555;
+  color: var(--ct-text-muted);
   span { display: block; }
 }
 .post-link, .post-link:visited {
@@ -116,16 +136,17 @@ body { -webkit-font-smoothing: antialiased; }
   font-weight: 700;
   line-height: 1.45;
   color: $ink;
-  &:hover { color: $accent; text-decoration: none; }
+  &:hover { color: var(--ct-accent-hover); text-decoration: none; }
 }
-.post-excerpt { margin: 4px 0 0; font-size: 14px; color: #444444; }
+.post-excerpt { margin: 4px 0 0; font-size: 14px; color: var(--ct-text-muted); }
 .post-tags {
   margin-top: 8px;
   span {
     display: inline-block;
     font: 11px/1.5 $mono;
     text-transform: uppercase;
-    border: 1px solid $ink;
+    border: 1px solid var(--ct-border-strong);
+    color: var(--ct-text-muted);
     padding: 0 6px;
     margin: 0 6px 4px 0;
   }
@@ -133,7 +154,7 @@ body { -webkit-font-smoothing: antialiased; }
 
 // ── 글 머리 ──
 .post-header { margin-bottom: 28px; }
-.post-kicker { font: 12px $mono; color: $accent; letter-spacing: 1px; }
+.post-kicker { font: 12px $mono; color: var(--ct-text-muted); letter-spacing: 1px; }
 .post-title {
   font-size: 24px;
   font-weight: 700;
@@ -143,15 +164,16 @@ body { -webkit-font-smoothing: antialiased; }
 }
 .post-header .post-meta {
   font: 12px $mono;
-  color: #555555;
+  color: var(--ct-text-muted);
   padding-bottom: 16px;
   margin: 0;
-  border-bottom: 1px solid $grey-color-light;
+  border-bottom: 1px solid var(--ct-border);
 }
 .post-summary {
   margin-top: 20px;
   padding: 14px 16px;
-  background: #f4f4f4;
+  background: var(--ct-surface);
+  border-radius: var(--ct-radius-md);
   font-weight: 500;
   b { font-weight: 800; margin-right: 4px; }
 }
@@ -164,47 +186,53 @@ body { -webkit-font-smoothing: antialiased; }
     font-weight: 700;
     margin: 2.6em 0 0.8em;
     padding-bottom: 6px;
-    border-bottom: 2px solid $ink;
+    border-bottom: 2px solid var(--ct-border);
   }
   h3 { font-size: 16px; font-weight: 700; margin: 1.8em 0 0.6em; }
   h4 { font-size: 15px; font-weight: 700; }
-  a { color: $ink; text-decoration: underline; text-underline-offset: 3px; &:hover { color: $accent; } }
-  img { border: 1px solid $grey-color-light; }
+  a, a:visited { color: var(--ct-text); text-decoration: underline; text-decoration-color: var(--ct-border-strong); text-underline-offset: 3px;
+    &:hover { color: var(--ct-accent-hover); text-decoration-color: currentColor; } }
+  img { border: 1px solid var(--ct-border); }
 }
 blockquote {
   font-style: normal;
   font-size: 15px;
   letter-spacing: 0;
-  color: $ink;
-  background: #f4f4f4;
-  border-left: 3px solid $ink;
-  padding: 12px 16px;
+  color: var(--ct-text);
+  background: var(--ct-surface);
+  border: 1px solid var(--ct-border);
+  border-radius: var(--ct-radius-md);
+  padding: 12px 15px 12px 18px; // 옛 왼쪽 선 3px + 16px = 1px + 18px, 오른쪽 16px = 1px + 15px — 본문 폭 그대로(줄바꿈 기준)
   > :last-child { margin-bottom: 0; }
 }
 // 인라인 코드는 minima의 글자 크기·여백·테두리 두께를 그대로 둔다(줄바꿈 기준). 색만 바꾼다.
 code {
-  background: #f4f4f4;
-  border-color: #e5e5e5;
+  background: var(--ct-surface-2);
+  border-color: var(--ct-border);
   border-radius: 0;
+  color: var(--ct-text);
 }
-pre { border-radius: 0; background: #f4f4f4; border: 1px solid $grey-color-light; }
+pre { border-radius: 0; background: var(--ct-surface-2); border: 1px solid var(--ct-border); color: var(--ct-text); }
+// 코드 강조(rouge)는 밝은 바탕용 색이라 어두운 바탕에서는 한 색으로
+.highlight, .highlight pre, .highlighter-rouge .highlight { background: var(--ct-surface-2); }
+.highlight * { color: inherit !important; background: transparent !important; font-weight: inherit !important; font-style: normal !important; }
 
 // 관찰·추론·불확실 머리말 배지(post.html 스크립트가 클래스를 붙인다)
 // 머리말은 <br> 앞 제 줄에 있어 본문 줄바꿈에 영향이 없다. 글자 크기는 그대로 두고 배경만 칠한다.
 .lab {
   font-weight: 700;
-  color: #ffffff;
   padding: 1px 6px;
-  &.obs { background: $ink; }
-  &.inf { background: #666666; }
-  &.unc { background: $accent; }
+  &.obs { background: var(--ct-text); color: var(--ct-bg); }
+  &.inf { background: var(--ct-bar-4); color: var(--ct-text); }
+  &.unc { background: var(--ct-surface-2); color: var(--ct-text-muted); }
 }
 
 // ── 표 ──
 table {
-  border: 1px solid #cccccc;
-  th, td { border: 1px solid #cccccc; }
-  th { background: $ink; color: #ffffff; font-weight: 600; border-color: $ink; }
+  border: 1px solid var(--ct-border);
+  color: var(--ct-text);
+  th, td { border: 1px solid var(--ct-border); }
+  th { background: var(--ct-surface-2); color: var(--ct-text-muted); font-weight: 600; border-color: var(--ct-border); }
   tr:nth-child(even) { background: none; }
 }
 
@@ -224,21 +252,34 @@ table td:not(:first-child) {
 .series-nav {
   margin-top: 40px;
   padding-top: 12px;
-  border-top: 2px solid $ink;
+  border-top: 1px solid var(--ct-border);
   h2 { font-size: 15px; font-weight: 700; margin: 0 0 8px; }
   ol { margin: 0; list-style: none; }
   li { margin: 4px 0; }
-  a { color: $ink; text-decoration: underline; text-underline-offset: 3px; &:hover { color: $accent; } }
+  a, a:visited { color: var(--ct-text); text-decoration: underline; text-underline-offset: 3px; &:hover { color: var(--ct-accent-hover); } }
 }
 
-// ── 바닥글 ──
+// ── 바닥글(서비스페이지와 같은 모양: 심볼 + CyberTissue.ai, 오른쪽 링크) ──
 .site-footer {
-  border-top: 2px solid $ink;
-  padding: 18px 0 48px;
-  font-size: 12px;
-  color: #666666;
-  p { margin: 0 0 4px; }
-  a { color: #666666; text-decoration: underline; text-underline-offset: 2px; }
+  border-top: 1px solid var(--ct-border);
+  padding: 0;
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--ct-text-muted);
+  .wrapper.in {
+    max-width: 1200px;
+    box-sizing: border-box;
+    padding: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .wrapper.in::after { display: none; }
+  .fm { display: flex; align-items: center; gap: 8px; img { width: 18px; height: 18px; opacity: .7; } }
+  p { margin: 0; display: flex; gap: 20px; }
+  a, a:visited { color: var(--ct-text-muted); text-decoration: none; &:hover { color: var(--ct-text); } }
 }
 
 // ── 좁은 화면 ──
@@ -247,7 +288,9 @@ table td:not(:first-child) {
   .post-list > li { grid-template-columns: 1fr; }
   .post-list .post-meta span { display: inline; margin-right: 8px; }
   .post-title { font-size: 21px; }
-  .site-nav .page-link { margin-left: 0; }
+  .site-nav { order: 3; flex-basis: 100%; }
+  .site-search { margin-left: auto; input { width: 150px; } }
+  .site-header .wrapper.bar { padding: 0 16px; }
   // 좁은 화면 표: 둘째 열부터의 '어디서든 끊기'가 가운데 열을 한 글자 폭으로 짜부라뜨린다(2026-11-24 사용자 제보).
   // 단어 단위로 끊고, 칸 여백·글자를 줄이고, 그래도 넘치면 가로 스크롤. 해시 같은 코드는 그대로 아무 데서나 끊는다.
   .post-content table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }

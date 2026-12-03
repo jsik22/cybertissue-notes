@@ -282,6 +282,21 @@ table td:not(:first-child) {
   a, a:visited { color: var(--ct-text-muted); text-decoration: none; &:hover { color: var(--ct-text); } }
 }
 
+// ── 404(빈 상태: 흐린 심볼 + 한 줄 + 보조 버튼, 브랜드 키트 6장) ──
+.nf {
+  text-align: center;
+  padding: 48px 0;
+  img { opacity: .2; }
+  p { color: var(--ct-text-muted); }
+  .nf-a { display: flex; gap: 8px; justify-content: center; }
+  .btn, .btn:visited {
+    display: inline-flex; align-items: center; height: 40px; padding: 0 16px;
+    background: var(--ct-surface-2); border: 1px solid var(--ct-border-strong); border-radius: var(--ct-radius-md);
+    color: var(--ct-text); text-decoration: none;
+    &:hover { border-color: var(--ct-text-muted); color: var(--ct-text); }
+  }
+}
+
 // ── 좁은 화면 ──
 @media screen and (max-width: 600px) {
   .hero { flex-direction: column-reverse; align-items: flex-end; }

@@ -11,9 +11,13 @@ function norm(s) {
    Case는 이름·공개 발견 제목·노트(제목·본문)를 합친 글, 노트는 제목·본문, 발견은 제목, IoC는 값·유형에서 찾는다. */
 function searchIndex(data, q, limit) {
   limit = limit || 50;
-  var toks = norm(q).split(/\s+/).filter(function (x) { return x; });
+  var all = norm(q).split(/\s+/).filter(function (x) { return x; });
   var out = { cases: [], notes: [], findings: [], iocs: [] };
-  if (!toks.length) {
+  /* 발견 Tag(2026-12-03): 'tag:<id>'는 그 Tag가 붙은 발견만 고른다. 나머지 낱말은 발견 내용에서 찾고, Case는 걸린 발견의 Case */
+  var tags = all.filter(function (t) { return t.indexOf("tag:") === 0; }).map(function (t) { return t.slice(4); })
+    .filter(function (t) { return t; });
+  var toks = all.filter(function (t) { return t.indexOf("tag:") !== 0; });
+  if (!toks.length && !tags.length) {
     return out;
   }
   function has() {
@@ -25,12 +29,6 @@ function searchIndex(data, q, limit) {
     }
     return true;
   }
-  var byCase = {};
-  function add(c, v) {
-    if (c) { (byCase[c] = byCase[c] || []).push(v); }
-  }
-  (data.notes || []).forEach(function (n) { add(n.case, n.title); add(n.case, n.text); });
-  (data.findings || []).forEach(function (f) { add(f.case, f.title); });
   function pick(list, key, test) {
     (list || []).forEach(function (x) {
       if (out[key].length < limit && test(x)) {
@@ -38,6 +36,23 @@ function searchIndex(data, q, limit) {
       }
     });
   }
+  if (tags.length) {
+    var hit = {};
+    pick(data.findings, "findings", function (f) {
+      var ft = f.tags || [];
+      var ok = tags.every(function (t) { return ft.indexOf(t) !== -1; }) && has(f.title);
+      if (ok) { hit[f["case"]] = true; }
+      return ok;
+    });
+    pick(data.cases, "cases", function (c) { return hit[c.id] === true; });
+    return out;
+  }
+  var byCase = {};
+  function add(c, v) {
+    if (c) { (byCase[c] = byCase[c] || []).push(v); }
+  }
+  (data.notes || []).forEach(function (n) { add(n.case, n.title); add(n.case, n.text); });
+  (data.findings || []).forEach(function (f) { add(f.case, f.title); });
   pick(data.cases, "cases", function (c) { return has.apply(null, [c.id, c.name].concat(byCase[c.id] || [])); });
   pick(data.notes, "notes", function (n) { return has(n.title, n.text); });
   pick(data.findings, "findings", function (f) { return has(f.title); });
@@ -52,6 +67,16 @@ function el(tag, text, attrs) {
   }
   Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
   return e;
+}
+
+/* 발견 Tag 칩: 누르면 그 Tag로 다시 찾는다(Case를 가로질러 모아 보기). 이름은 search.json의 tags(id → 화면 이름) */
+function tagChips(data, ids) {
+  var box = el("span");
+  (ids || []).forEach(function (id) {
+    var label = (data.tags && data.tags[id]) || id;
+    box.appendChild(el("a", label, { "class": "tg", href: "?q=" + encodeURIComponent("tag:" + id), title: "tag:" + id }));
+  });
+  return box;
 }
 
 function caseHref(id) {
@@ -106,9 +131,9 @@ function render(data, q) {
     var url = String(n.url || "");
     return [String(n.published || "").slice(0, 10), url.indexOf("https://") === 0 ? el("a", n.title, { href: url }) : String(n.title)];
   }));
-  section(res, "발견", ["심각도", "내용", "Case"], r.findings.map(function (f) {
+  section(res, "발견", ["심각도", "내용", "Tag", "Case"], r.findings.map(function (f) {
     return [String(f.severity), el("a", f.title, { href: caseHref(f["case"]) + "#f-" + encodeURIComponent(f.id) }),
-      el("a", f["case"], { href: caseHref(f["case"]) })];
+      tagChips(data, f.tags), el("a", f["case"], { href: caseHref(f["case"]) })];
   }));
   section(res, "IoC", ["유형", "값", "Case"], r.iocs.map(function (i) {
     return [String(i.type), el("code", i.value), el("a", i["case"], { href: caseHref(i["case"]) })];

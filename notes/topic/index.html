@@ -185,6 +185,14 @@ border-radius:var(--ct-radius-md);background:var(--ct-surface);color:var(--ct-te
 .hero{position:relative;padding:48px 0 var(--ct-space-12);display:flex;flex-direction:column;gap:var(--ct-space-6)}
 .hero>*{position:relative}
 .hero .mk{position:absolute;right:0;top:40px;width:240px;height:240px;opacity:var(--ct-mk);pointer-events:none}
+/* 심볼 가운데 노드가 파랗게 깜빡임(2026-12-03 사용자): 흐린 심볼(240px, 64 단위의 3.75배) 가운데(오른쪽 120·위 160)에 겹친 점과
+   퍼지는 원. 스크립트 없이 CSS만, 동작 줄이기면 멈춘 점 */
+.hero .mkp{position:absolute;right:100px;top:140px;width:40px;height:40px;border-radius:50%;background:var(--ct-accent);pointer-events:none;
+animation:ct-blink 3.6s ease-in-out infinite}
+.hero .mkp::after{content:"";position:absolute;inset:-14px;border:4px solid var(--ct-accent);border-radius:50%;opacity:0;animation:ct-ring 3.6s ease-out infinite}
+@keyframes ct-blink{0%,100%{opacity:.15}50%{opacity:.55}}   /* 은은하게·느리게(사용자) */
+@keyframes ct-ring{0%{transform:scale(.7);opacity:.4}70%,100%{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero .mkp,.hero .mkp::after{animation:none}.hero .mkp{opacity:.4}}
 .hero .tagline{margin:0;font:var(--ct-text-sm)/1.6 var(--ct-font-mono);color:var(--ct-text-muted);letter-spacing:.02em}
 .hero h2{margin:0;max-width:760px;font:700 clamp(30px,6vw,44px)/1.3 var(--ct-font-display);letter-spacing:-.02em;word-break:keep-all}
 .hero h2 span{white-space:nowrap}
@@ -269,8 +277,7 @@ td a{text-decoration-color:transparent}td a:hover{text-decoration-color:currentC
    둘이 겹치면 ▸가 접는다. 아래 줄에 대상·상세·근거. 스크립트 없음 */
 tr.fxr{display:none}
 tr.fr:not(:target):has(.fxc:checked)+tr.fxr,tr.fr:target:not(:has(.fxc:checked))+tr.fxr{display:table-row}
-tr.fr:not(:target):has(.fxc:checked) td,tr.fr:target:not(:has(.fxc:checked)) td,
-tr.fr:not(:target):has(.fxc:checked)+tr.fxr td,tr.fr:target:not(:has(.fxc:checked))+tr.fxr td{background:var(--ct-accent-soft)}
+tr.fr:not(:target):has(.fxc:checked)+tr.fxr td,tr.fr:target:not(:has(.fxc:checked))+tr.fxr td{background:var(--ct-surface-2)}   /* 펼친 줄만 회색(2026-12-04 사용자) */
 .fxc{display:block;appearance:none;-webkit-appearance:none;width:0;height:0;margin:0;padding:0;border:0;opacity:0}
 tr.fr>td{padding:0}
 .fl{display:block;padding:var(--ct-space-3) var(--ct-space-4);cursor:pointer}
@@ -350,7 +357,7 @@ body.lg{min-height:100vh}
 @media (max-width:700px){.mapcard{overflow-x:auto}.mapcard .cmap{width:760px;max-width:none}.maphint{display:block}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.xh .bar{padding:0 var(--ct-space-4)}.xh nav{order:3;flex-basis:100%}.xq{margin-left:auto}.xq input{width:150px}
-main{padding:var(--ct-space-4) var(--ct-space-4) var(--ct-space-12)}.hero{padding-top:var(--ct-space-8)}.hero .mk{display:none}
+main{padding:var(--ct-space-4) var(--ct-space-4) var(--ct-space-12)}.hero{padding-top:var(--ct-space-8)}.hero .mk,.hero .mkp{display:none}
 .hero h2 span{white-space:normal}
 .kp{grid-template-columns:repeat(2,minmax(0,1fr))}.kp b{font-size:36px}.idx{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

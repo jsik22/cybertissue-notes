@@ -31,6 +31,17 @@ $ink: var(--ct-text);
 $mono: "SF Mono", Menlo, Consolas, monospace;
 
 html { background: var(--ct-bg); }
+
+// 노트 본문은 흰 바탕(2026-12-03 사용자): 머리 띠·바닥글은 남색 그대로, 본문 영역만 키트 밝은 테마 값(DESIGN tokens.css
+// [data-theme="light"]). 흰 바탕 위 상자는 #F8FAFC·#F1F5F9로 나눈다. 색만 바꾸므로 줄바꿈 기준은 그대로다.
+.page-content {
+  --ct-bg: #FFFFFF; --ct-surface: #F8FAFC; --ct-surface-2: #F1F5F9; --ct-border: #E2E8F0; --ct-border-strong: #CBD5E1;
+  --ct-text: #0B1220; --ct-text-muted: #475569; --ct-text-faint: #64748B;
+  --ct-accent: #0E7490; --ct-accent-hover: #155E75; --ct-accent-soft: rgba(14, 116, 144, .10);
+  background: var(--ct-bg);
+  color: var(--ct-text);
+  color-scheme: light;
+}
 body { -webkit-font-smoothing: antialiased; background: var(--ct-bg); color: var(--ct-text); }
 a, a:visited { color: var(--ct-text); }
 a:hover { color: var(--ct-accent-hover); }
@@ -173,6 +184,7 @@ a:hover { color: var(--ct-accent-hover); }
   margin-top: 20px;
   padding: 14px 16px;
   background: var(--ct-surface);
+  border: 1px solid var(--ct-border);
   border-radius: var(--ct-radius-md);
   font-weight: 500;
   b { font-weight: 800; margin-right: 4px; }
@@ -223,7 +235,7 @@ pre { border-radius: 0; background: var(--ct-surface-2); border: 1px solid var(-
   font-weight: 700;
   padding: 1px 6px;
   &.obs { background: var(--ct-text); color: var(--ct-bg); }
-  &.inf { background: var(--ct-bar-4); color: var(--ct-text); }
+  &.inf { background: var(--ct-text-muted); color: var(--ct-bg); }
   &.unc { background: var(--ct-surface-2); color: var(--ct-text-muted); }
 }
 

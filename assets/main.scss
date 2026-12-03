@@ -48,6 +48,10 @@ a:hover { color: var(--ct-accent-hover); }
 ::selection { background: var(--ct-accent-soft); }
 
 // ── 머리 띠(서비스페이지와 같은 모양: 가로 로고, 메뉴 Home·Case·Note·IoC — 지금 위치만 시안 밑줄, 오른쪽 검색) ──
+// 머리 띠·바닥글 글꼴은 서비스페이지와 같은 키트 순서(본문은 줄바꿈 기준이라 minima 글꼴 그대로, 2026-12-03)
+.site-header, .site-footer {
+  font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", sans-serif;
+}
 .site-header {
   background: var(--ct-bg);
   border-top: 0;
@@ -93,11 +97,12 @@ a:hover { color: var(--ct-accent-hover); }
     margin-left: 0;
     padding: 19px 12px 17px;
     border-bottom: 2px solid transparent;
-    line-height: 1.4;
+    line-height: 1.6; // 서비스페이지와 같은 24px(밑줄 위치)
     white-space: nowrap;
     &:hover { color: var(--ct-text); text-decoration: none; }
     &.on { color: var(--ct-text); font-weight: 500; border-bottom-color: var(--ct-accent); }
   }
+  .page-link:not(:last-child) { margin-right: 0; } // minima가 붙이는 20px — 서비스페이지 메뉴 간격(4px)과 같게
 }
 .site-search input {
   height: 40px;

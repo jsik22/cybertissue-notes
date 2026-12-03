@@ -23,7 +23,6 @@ $grey-color-dark: #334155;
   --ct-bg: #0B1220; --ct-surface: #111A2E; --ct-surface-2: #16213A; --ct-border: #1E293B; --ct-border-strong: #334155;
   --ct-text: #F1F5F9; --ct-text-muted: #94A3B8; --ct-text-faint: #64748B;
   --ct-accent: #22D3EE; --ct-accent-hover: #67E8F9; --ct-accent-soft: rgba(34, 211, 238, .12); --ct-on-accent: #0B1220;
-  --ct-bar-4: #475569;
   --ct-radius-sm: 6px; --ct-radius-md: 10px; --ct-radius-lg: 16px;
   color-scheme: dark;
 }
@@ -102,7 +101,7 @@ a:hover { color: var(--ct-accent-hover); }
 }
 .site-search input {
   height: 40px;
-  width: 220px;
+  width: 300px; // 홈 검색창과 같은 문구가 다 보이게(2026-12-03)
   box-sizing: border-box;
   padding: 0 12px;
   background: var(--ct-surface);

@@ -1,5 +1,6 @@
-/* 공개 사이트 검색(서비스페이지 4단계, 2026-12-02). 공개 /search/ 페이지에만 실린다.
-   search.json은 내보내기(tools/svc_export.py)가 가린 묶음과 게시 장부로만 만든다.
+/* 서비스페이지 검색(4단계 2026-12-02, 단일 렌더러 2026-12-04). 공개 /search/와 내부 /search가 같이 쓴다.
+   공개 search.json은 내보내기(tools/svc_export.py)가 가린 묶음과 게시 장부로만 만들고, 내부 /search.json은 관리 서버가 로그인 뒤 내준다.
+   Case 링크 바탕은 #res의 data-case-base·data-case-end(내부 "/case/"·"")가 정한다.
    자료와 검색어는 textContent로만 그린다(HTML로 해석하지 않는다). 외부 라이브러리 없음. */
 "use strict";
 
@@ -79,8 +80,20 @@ function tagChips(data, ids) {
   return box;
 }
 
+var CASE_BASE = "../cases/";
+var CASE_END = "/";
+
+function linkBase(res) {
+  if (res && res.getAttribute) {
+    var b = res.getAttribute("data-case-base");
+    var e = res.getAttribute("data-case-end");
+    if (typeof b === "string") { CASE_BASE = b; }
+    if (typeof e === "string") { CASE_END = e; }
+  }
+}
+
 function caseHref(id) {
-  return "../cases/" + encodeURIComponent(id) + "/";
+  return CASE_BASE + encodeURIComponent(id) + CASE_END;
 }
 
 function table(heads, rows) {
@@ -114,11 +127,12 @@ function section(root, title, heads, rows) {
 function render(data, q) {
   var res = document.getElementById("res");
   var sum = document.getElementById("sum");
+  linkBase(res);
   while (res.firstChild) {
     res.removeChild(res.firstChild);
   }
   if (!q.trim()) {
-    sum.textContent = "공개 Case·Note·발견·IoC에서 찾습니다.";
+    sum.textContent = "Case·Note·발견·IoC에서 찾습니다.";
     return;
   }
   var r = searchIndex(data, q);
@@ -155,5 +169,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { searchIndex: searchIndex };
+  module.exports = { searchIndex: searchIndex, caseHref: caseHref, linkBase: linkBase };
 }

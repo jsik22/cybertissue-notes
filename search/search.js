@@ -106,7 +106,7 @@ function render(data, q) {
     var url = String(n.url || "");
     return [String(n.published || "").slice(0, 10), url.indexOf("https://") === 0 ? el("a", n.title, { href: url }) : String(n.title)];
   }));
-  section(res, "발견", ["심각도", "제목", "Case"], r.findings.map(function (f) {
+  section(res, "발견", ["심각도", "내용", "Case"], r.findings.map(function (f) {
     return [String(f.severity), el("a", f.title, { href: caseHref(f["case"]) + "#f-" + encodeURIComponent(f.id) }),
       el("a", f["case"], { href: caseHref(f["case"]) })];
   }));

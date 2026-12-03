@@ -10,21 +10,22 @@ $content-width: 960px;
 $base-font-size: 15px;
 $base-line-height: 1.7;
 // 브랜드 키트 토큰 값(색은 여기와 아래 :root에서만 정한다)
-$text-color: #F1F5F9;
-$background-color: #0B1220;
-$brand-color: #F1F5F9;
-$grey-color: #94A3B8;
-$grey-color-light: #1E293B;
-$grey-color-dark: #334155;
+$text-color: #0B1220;
+$background-color: #F8FAFC;
+$brand-color: #0B1220;
+$grey-color: #475569;
+$grey-color-light: #E2E8F0;
+$grey-color-dark: #CBD5E1;
 
 @import "minima";
 
 :root {
-  --ct-bg: #0B1220; --ct-surface: #111A2E; --ct-surface-2: #16213A; --ct-border: #1E293B; --ct-border-strong: #334155;
-  --ct-text: #F1F5F9; --ct-text-muted: #94A3B8; --ct-text-faint: #64748B;
-  --ct-accent: #22D3EE; --ct-accent-hover: #67E8F9; --ct-accent-soft: rgba(34, 211, 238, .12); --ct-on-accent: #0B1220;
+  // 화이트 모드(2026-12-03 사용자): 서비스페이지와 같은 키트 밝은 테마 값. 머리 띠·바닥글도 밝게
+  --ct-bg: #F8FAFC; --ct-surface: #FFFFFF; --ct-surface-2: #F1F5F9; --ct-border: #E2E8F0; --ct-border-strong: #CBD5E1;
+  --ct-text: #0B1220; --ct-text-muted: #475569; --ct-text-faint: #64748B;
+  --ct-accent: #0E7490; --ct-accent-hover: #155E75; --ct-accent-soft: rgba(14, 116, 144, .10); --ct-on-accent: #FFFFFF;
   --ct-radius-sm: 6px; --ct-radius-md: 10px; --ct-radius-lg: 16px;
-  color-scheme: dark;
+  color-scheme: light;
 }
 $ink: var(--ct-text);
 $mono: "SF Mono", Menlo, Consolas, monospace;

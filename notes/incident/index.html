@@ -249,6 +249,15 @@ td{padding:var(--ct-space-3) var(--ct-space-4);border-bottom:1px solid var(--ct-
 .tw tbody tr:hover td{background:var(--ct-surface-2)}
 td a{text-decoration-color:transparent}td a:hover{text-decoration-color:currentColor}
 .cnm{color:var(--ct-text-faint);font-size:var(--ct-text-xs)}
+/* 발견 펼치기(2026-12-03 사용자): ▸ 또는 맵에서 #f-<id>로 들어오면 그 줄이 :target — 아래 줄에 대상·상세·근거. 스크립트 없음 */
+tr.fxr{display:none}
+tr.fr:target+tr.fxr{display:table-row}
+tr.fr:target td,tr.fr:target+tr.fxr td{background:var(--ct-accent-soft)}
+.fxt{display:inline-block;color:var(--ct-text-faint);text-decoration:none;transition:transform var(--ct-dur) var(--ct-ease)}
+tr.fr:target .fxt{transform:rotate(90deg);color:var(--ct-text)}
+.fxd{display:grid;grid-template-columns:3.5em minmax(0,1fr);gap:var(--ct-space-1) var(--ct-space-3);margin:0;font-size:var(--ct-text-sm)}
+.fxd dt{color:var(--ct-text-muted);font-weight:600}.fxd dd{margin:0;overflow-wrap:anywhere}
+.cfx{margin:0 0 var(--ct-space-2);font-size:var(--ct-text-sm);color:var(--ct-text-muted)}
 .nw{font-family:var(--ct-font-mono);font-size:var(--ct-text-xs);color:var(--ct-text-muted)}
 /* 배지: 심각도는 --ct-sev-*만(점 + 대문자 글자), 나머지는 중립 칩 */
 .badge{display:inline-flex;align-items:center;gap:6px;padding:2px var(--ct-space-2);border:0;border-radius:var(--ct-radius-sm);

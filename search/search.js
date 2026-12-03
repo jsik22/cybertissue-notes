@@ -69,12 +69,12 @@ function el(tag, text, attrs) {
   return e;
 }
 
-/* 발견 Tag 칩: 누르면 그 Tag로 다시 찾는다(Case를 가로질러 모아 보기). 이름은 search.json의 tags(id → 화면 이름) */
+/* 발견 Tag 칩: 링크 없이 이름만(2026-12-03 사용자). 이름은 search.json의 tags(id → 화면 이름), title에 검색 문법 */
 function tagChips(data, ids) {
   var box = el("span");
   (ids || []).forEach(function (id) {
     var label = (data.tags && data.tags[id]) || id;
-    box.appendChild(el("a", label, { "class": "tg", href: "?q=" + encodeURIComponent("tag:" + id), title: "tag:" + id }));
+    box.appendChild(el("span", label, { "class": "tg", title: "tag:" + id }));
   });
   return box;
 }

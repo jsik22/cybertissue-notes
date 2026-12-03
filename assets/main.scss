@@ -282,6 +282,9 @@ table td:not(:first-child) {
   a, a:visited { color: var(--ct-text-muted); text-decoration: none; &:hover { color: var(--ct-text); } }
 }
 
+// 구분선: 브라우저 기본(inset)은 어두운 바탕에서 흰 굵은 선으로 보인다(2026-12-03)
+hr { border: 0; border-top: 1px solid var(--ct-border); }
+
 // ── 404(빈 상태: 흐린 심볼 + 한 줄 + 보조 버튼, 브랜드 키트 6장) ──
 .nf {
   text-align: center;

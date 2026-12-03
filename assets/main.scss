@@ -10,19 +10,19 @@ $content-width: 960px;
 $base-font-size: 15px;
 $base-line-height: 1.7;
 // 브랜드 키트 토큰 값(색은 여기와 아래 :root에서만 정한다)
-$text-color: #0B1220;
-$background-color: #F8FAFC;
-$brand-color: #0B1220;
-$grey-color: #475569;
-$grey-color-light: #E2E8F0;
-$grey-color-dark: #CBD5E1;
+$text-color: #000000;
+$background-color: #FFFFFF;
+$brand-color: #000000;
+$grey-color: #555555;
+$grey-color-light: #E5E5E5;
+$grey-color-dark: #D4D4D4;
 
 @import "minima";
 
 :root {
   // 화이트 모드(2026-12-03 사용자): 서비스페이지와 같은 키트 밝은 테마 값. 머리 띠·바닥글도 밝게
-  --ct-bg: #F8FAFC; --ct-surface: #FFFFFF; --ct-surface-2: #F1F5F9; --ct-border: #E2E8F0; --ct-border-strong: #CBD5E1;
-  --ct-text: #0B1220; --ct-text-muted: #475569; --ct-text-faint: #64748B;
+  --ct-bg: #FFFFFF; --ct-surface: #FFFFFF; --ct-surface-2: #F5F5F5; --ct-border: #E5E5E5; --ct-border-strong: #D4D4D4;
+  --ct-text: #000000; --ct-text-muted: #555555; --ct-text-faint: #737373;   // 흰 바탕 + 검정 글자, 중성 회색(2026-12-03 사용자)
   --ct-accent: #0E7490; --ct-accent-hover: #155E75; --ct-accent-soft: rgba(14, 116, 144, .10); --ct-on-accent: #FFFFFF;
   --ct-radius-sm: 6px; --ct-radius-md: 10px; --ct-radius-lg: 16px;
   color-scheme: light;
@@ -35,8 +35,8 @@ html { background: var(--ct-bg); }
 // 노트 본문은 흰 바탕(2026-12-03 사용자): 머리 띠·바닥글은 남색 그대로, 본문 영역만 키트 밝은 테마 값(DESIGN tokens.css
 // [data-theme="light"]). 흰 바탕 위 상자는 #F8FAFC·#F1F5F9로 나눈다. 색만 바꾸므로 줄바꿈 기준은 그대로다.
 .page-content {
-  --ct-bg: #FFFFFF; --ct-surface: #F8FAFC; --ct-surface-2: #F1F5F9; --ct-border: #E2E8F0; --ct-border-strong: #CBD5E1;
-  --ct-text: #0B1220; --ct-text-muted: #475569; --ct-text-faint: #64748B;
+  --ct-bg: #FFFFFF; --ct-surface: #FAFAFA; --ct-surface-2: #F5F5F5; --ct-border: #E5E5E5; --ct-border-strong: #D4D4D4;
+  --ct-text: #000000; --ct-text-muted: #555555; --ct-text-faint: #737373;
   --ct-accent: #0E7490; --ct-accent-hover: #155E75; --ct-accent-soft: rgba(14, 116, 144, .10);
   background: var(--ct-bg);
   color: var(--ct-text);

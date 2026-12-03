@@ -13,7 +13,8 @@ function norm(s) {
 function searchIndex(data, q, limit) {
   limit = limit || 50;
   var all = norm(q).split(/\s+/).filter(function (x) { return x; });
-  var out = { cases: [], notes: [], findings: [], iocs: [] };
+  /* total: 상한(limit) 밖까지 센 전체 건수(2026-12-04 마지막 검토 — 상한이 건수처럼 보였다) */
+  var out = { cases: [], notes: [], findings: [], iocs: [], total: { cases: 0, notes: 0, findings: 0, iocs: 0 } };
   /* 발견 Tag(2026-12-03): 'tag:<id>'는 그 Tag가 붙은 발견만 고른다. 나머지 낱말은 발견 내용에서 찾고, Case는 걸린 발견의 Case */
   var tags = all.filter(function (t) { return t.indexOf("tag:") === 0; }).map(function (t) { return t.slice(4); })
     .filter(function (t) { return t; });
@@ -32,8 +33,11 @@ function searchIndex(data, q, limit) {
   }
   function pick(list, key, test) {
     (list || []).forEach(function (x) {
-      if (out[key].length < limit && test(x)) {
-        out[key].push(x);
+      if (test(x)) {
+        out.total[key] += 1;
+        if (out[key].length < limit) {
+          out[key].push(x);
+        }
       }
     });
   }
@@ -59,6 +63,16 @@ function searchIndex(data, q, limit) {
   pick(data.findings, "findings", function (f) { return has(f.title); });
   pick(data.iocs, "iocs", function (i) { return has(i.value, i.type); });
   return out;
+}
+
+/* 결과 줄: 전체 건수, 상한에 걸리면 보인 건수를 괄호로 */
+function summaryText(r) {
+  function part(label, key) {
+    var n = r.total[key];
+    var shown = r[key].length;
+    return label + " " + n + (n > shown ? "(" + shown + "건 표시)" : "");
+  }
+  return "결과: " + [part("Case", "cases"), part("Note", "notes"), part("발견", "findings"), part("IoC", "iocs")].join(" · ");
 }
 
 function el(tag, text, attrs) {
@@ -136,8 +150,7 @@ function render(data, q) {
     return;
   }
   var r = searchIndex(data, q);
-  sum.textContent = "결과: Case " + r.cases.length + " · Note " + r.notes.length + " · 발견 " + r.findings.length +
-    " · IoC " + r.iocs.length;
+  sum.textContent = summaryText(r);
   section(res, "Case", ["Case", "이름"], r.cases.map(function (c) {
     return [el("a", c.id, { href: caseHref(c.id) }), c.name || "공개 자료에서는 볼 수 없습니다"];
   }));
@@ -169,5 +182,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { searchIndex: searchIndex, caseHref: caseHref, linkBase: linkBase };
+  module.exports = { searchIndex: searchIndex, caseHref: caseHref, linkBase: linkBase, summaryText: summaryText };
 }

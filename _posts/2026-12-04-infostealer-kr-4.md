@@ -77,7 +77,7 @@ note_kind: "주제"
 
 - **계정 줄만 모은 파일**<br>파일 이름은 'KR LINES - ULP.txt'로, 한국 사이트 줄만 골라 모았다. 25만 9천여 줄에 .kr 사이트 3만 7천 곳이 들어 있다. 회사(co.kr) 14만 줄, 정부·공공(go.kr) 3만 1천 줄, 대학(ac.kr) 1만 7천 줄, 군(mil.kr) 401줄이다. 한 줄은 '로그인한 사이트 주소:아이디:비밀번호'다. 브라우저에서 아이디를 읽지 못하면 그 자리에 UNKNOWN이 찍힌다(2,584줄). 같은 줄이 3만 5천 번 넘게 겹치는 것은 여러 묶음을 이어 붙였다는 뜻이다. 맨 위에는 채널 광고가 붙어 있다. 무료로 풀어 유료 채널로 끌어들이는 맛보기다.
 
-![파일 목록 창 두 개. 위 창에는 '21 PCS - 11.17.23 - @(가림)'과 '47 PCS - 30.11.23 - @(가림)' 폴더 두 개가 21 items, 47 items로 있다. 아래 창은 그중 PC 한 대의 폴더로, Autofills·Cookies·FileGrabber 폴더와 DomainDetects.txt, ImportantAutofills.txt, InstalledBrowsers.txt, InstalledSoftware.txt, Passwords.txt(12.2kB), ProcessList.txt(22.3kB), Screenshot.jpg(120.9kB), UserInformation.txt 파일이 크기와 함께 나열돼 있다](https://cybertissue.ai/assets/2026-12-04-infostealer-kr-4/6-pcs-folder-v2.png)
+![파일 목록 창 두 개. 위 창에는 '21 PCS - 11.17.23 - @(가림)'과 '47 PCS - 30.11.23 - @(가림)' 폴더 두 개가 21 items, 47 items로 있다. 아래 창은 그중 PC 한 대의 폴더로, Autofills·Cookies·FileGrabber 폴더와 DomainDetects.txt, ImportantAutofills.txt, InstalledBrowsers.txt, InstalledSoftware.txt, Passwords.txt(12.2kB), ProcessList.txt(22.3kB), Screenshot.jpg(120.9kB), UserInformation.txt 파일이 크기와 함께 나열돼 있다](https://cybertissue.ai/assets/2026-12-04-infostealer-kr-4/6-pcs-folder-v3.png)
 
 감염 PC 로그 폴더의 구조다. 폴더·파일 이름과 크기는 원래 그대로이고 채널 이름은 가렸다.
 

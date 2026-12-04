@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "카카오페이 등 국내 플랫폼 자료 판매 주장"
+title: "카카오페이 4,319만 건 판매 주장"
 date: 2026-12-04
 tags: [kakaopay, fake-leak, dark-web, data-breach-claim, korea]
 description: "카카오페이 4,319만 건 판매 글은 회사 대조로 허위로 확인됐다. 같은 작성자 이름의 판매 글이 다른 대형 플랫폼으로 이어지고 있어, 판매 주장을 가리는 근거와 점검 항목을 정리했다."

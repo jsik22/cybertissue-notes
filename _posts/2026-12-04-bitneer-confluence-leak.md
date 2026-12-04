@@ -9,7 +9,7 @@ sources:
   - {name: "Atlassian CONFSERVER-104610 — Remote Code Execution in Confluence Data Center", url: "https://jira.atlassian.com/browse/CONFSERVER-104610"}
   - {name: "CVE.org — CVE-2026-90436", url: "https://www.cve.org/CVERecord?id=CVE-2026-90436"}
 excerpt: "Confluence Data Center 원격 API의 Apache Axis 1.x 취약점을 썼다는 국내 기업 위키 덤프·AWS 키 게시 주장을 공개 정보로 살피고 점검 항목을 정리했다."
-updated: 2026-12-04 14:20:30 +0900
+updated: 2026-12-04 15:45:32 +0900
 note_kind: "사건"
 ---
 
@@ -29,6 +29,10 @@ note_kind: "사건"
 - 추론: 원격 API가 켜진 서버를 넓게 훑어 들어간 기회주의 공격일 수 있다. 위키 전체와 클라우드 키를 가져갔다는 주장도 Rapid7이 본 침투 흐름과 맞는다.
 - 불확실: 대상 기업과 피해 사실은 공개 보도나 회사 발표로 확인되지 않았다. 게시글에 국내 가상자산 거래소 이름이 함께 나오지만 관계를 뒷받침하는 공개 자료는 찾지 못했다.
 - 랜섬웨어 유출 사이트 추적기, 공개 Telegram 채널, 다크웹 검색에서 같은 자료의 다른 유통은 보이지 않았다. 이 범위에서 찾지 못했다는 뜻이지 유통이 없다는 뜻은 아니다.
+
+![다크웹 포럼 검색 결과 가운데 이 덤프 글 한 줄. 제목은 '[가림] 가림 (가림, Korea) — 35,652 pages, AWS key pairs', 미리보기는 'Confluence', '2026-11-23 · read-only · full dump', 'Country · South Korea Engine · Confluence Data Center, PostgreSQL'. 게시판은 Databases, 답글 12, 조회 2,322, 게시 시각은 포럼 표시로 26-11-26 오후 10:16. 회사·거래소 이름과 작성자 칸은 회색으로 가렸다](https://cybertissue.ai/assets/2026-12-04-bitneer-confluence-leak/1-forum-post.png)
+
+다크웹 포럼 검색 결과에서 이 글 줄만 잘랐다(2026년 12월 4일 10시 15분에 받은 페이지). 회사·거래소 이름과 작성자는 가렸고, 게시 시각은 포럼에 표시된 그대로다.
 
 ## 조직이 점검할 것
 

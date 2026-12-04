@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "UAT-12643 — 북한 연계 의심 그룹, Solana 블록체인에 C2를 숨기는 Overlord RAT와 정보 탈취"
+title: "UAT-12643 — 북한 연계 의심 그룹(Overlord RAT·Good Game 스틸러)"
 date: 2026-11-20
 tags: [uat-12643, overlord-rat, infostealer, north-korea, blockchain-c2, lolbin]
 description: "Cisco Talos가 공개한 UAT-12643은 Overlord RAT, Good Game 스틸러, 암호화폐 클립보드 탈취기를 쓴다. RAT는 C2 주소를 Solana 블록체인 거래 메모에 숨긴다. 공개 자료와 점검 항목을 정리했다."

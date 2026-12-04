@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "삼성증권 고객의 소리 첨부파일 유출 — 1만2,168명과 점검 항목"
+title: "삼성증권 '고객의 소리' 첨부파일 유출"
 date: 2026-11-30
 tags: [samsung-securities, data-breach, file-upload, voc, infostealer, korea]
 description: "삼성증권 홈페이지 고객의 소리(VOC) 접수 서비스에 외부인이 접근해 고객 첨부파일이 유출됐다. 피해자는 재검증 뒤 8,241명에서 1만2,168명으로 늘었다. 침입 방식과 행위자는 공개되지 않았고, 이 사고를 내건 판매·게재 주장은 찾지 못했다."

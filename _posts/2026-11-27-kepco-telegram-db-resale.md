@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "한전 'DB' 텔레그램 판매 후속 — 재포장 가능성과 DB 유통 시장"
+title: "한전ON·전자조달시스템 침해와 데이터 판매 주장 — 후속: 텔레그램 'DB' 재포장 가능성"
 date: 2026-11-27
 tags: [kepco, data-breach, telegram, data-broker, fake-leak]
 description: "한전 유출 고객정보를 건당 500원에 판다는 텔레그램 판매자가 보도됐다. 방송 화면과 불법 DB 유통 시장의 관행을 대조하면, 기존 DB를 한전 이름으로 다시 포장했을 가능성이 높다."

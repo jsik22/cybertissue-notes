@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "보람상조리더스 해킹 후속 — 사고 일주일, 추가 발표·유통 주장 없어"
+title: "보람상조리더스 업무시스템 해킹·사원 정보 유출 — 후속: 사고 일주일 뒤"
 date: 2026-12-03
 tags: [boram-sangjo, data-breach, employee-data, follow-up, korea]
 description: "보람상조리더스 업무시스템 해킹 일주일째인 12월 3일 다시 살폈다. 피해 인원·경로에 대한 추가 발표는 없었고, 판매·게재 주장도 찾지 못했다. 그 사이 사원이 대비할 일을 정리했다."

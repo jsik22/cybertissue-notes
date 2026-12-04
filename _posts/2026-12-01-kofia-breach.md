@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "금융투자협회 해킹 — 회원사 제출 창구가 노려진 주말"
+title: "금융투자협회 업무관리시스템 해킹·회원사 담당자 정보 유출"
 date: 2026-12-01
 tags: [kofia, data-breach, capital-market, infostealer, korea]
 description: "금융투자협회 업무관리시스템에서 회원사 담당자 16명의 연락처가 유출됐다. 같은 주말 한국거래소도 같은 성격의 외부 이용자 창구를 침해당했다. 공개 정보로 본 공통점과 점검 항목을 정리했다."

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "KT스카이라이프 해킹 — 고객 휴대전화번호 7만 건 유출, 침입 경로는 미공개"
+title: "KT스카이라이프 업무시스템 해킹·고객정보 약 7만 건 유출"
 date: 2026-12-01
 tags: [ktskylife, data-breach, infostealer, smishing, korea]
 description: "KT스카이라이프가 11월 27일 업무시스템에 외부 비인가 접근을 확인하고 30일 고객관리번호·휴대전화번호 약 7만 건 유출을 알렸다. 침입 경로와 행위자는 공개되지 않았고, 판매·게재 주장은 찾지 못했다."

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "다나와 해킹 — 회원정보 유출 확인, 협력사 정산계좌는 조사 중"
+title: "다나와 해킹·회원정보 유출"
 date: 2026-11-30
 tags: [danawa, connectwave, data-breach, infostealer, korea]
 description: "다나와가 11월 25일 외부 침입을 확인하고 26일부터 서비스를 멈췄다. 일부 회원의 이름·아이디·전화번호 유출을 확인했고, 주문 내역과 협력사 정산계좌·신분증 사본은 조사 중이다. 규모·수법·행위자는 공개되지 않았다."

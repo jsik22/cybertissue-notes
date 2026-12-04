@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "HYFLOCK 인도네시아 여권 9천만 건 주장 — 부인 뒤에 남은 인포스틸러 기록"
+title: "HYFLOCK의 인도네시아 이민국 여권 9천만 건 탈취 주장"
 date: 2026-12-04
 tags: [hyflock, ransomware, indonesia, infostealer, data-breach]
 description: "HYFLOCK이 인도네시아 이민총국의 여권 9천만 건을 가져갔다고 주장했고 이민총국은 부인했다. 주장은 검증되지 않았지만 내부 시스템 로그인 정보가 인포스틸러로 새어 나간 기록은 공개 데이터로 다시 확인된다."

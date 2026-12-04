@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "NC다이노스 홈페이지 침해 — 유출된 접속 키 하나로 회원 CI·DI까지"
+title: "NC다이노스 홈페이지 침해·회원정보 유출"
 date: 2026-12-03
 tags: [ncdinos, data-breach, access-key, secrets-management, korea]
 description: "프로야구단 NC다이노스가 유출된 접속 키를 쓴 비인가 접근으로 회원 개인정보와 CI·DI가 나갔다고 밝혔다. 공개 정보로 본 사고의 모양과 점검할 항목을 정리했다."

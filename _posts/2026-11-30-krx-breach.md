@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "한국거래소 상장공시시스템 침해 — 공시담당자 138명 유출과 점검 항목"
+title: "한국거래소 상장공시시스템(KIND) 침해·138명 개인정보 유출"
 date: 2026-11-30
 tags: [krx, korea-exchange, data-breach, malware, infostealer, korea]
 description: "한국거래소가 상장공시시스템에 악성코드가 삽입돼 공시담당자·표준코드 신청자 138명의 이름과 회사 전화번호가 유출됐다고 밝혔다. 침투 경로와 행위자는 공개되지 않았다. 앞서 랜섬웨어 게시글에 KRX 자격 증명 보유 주장이 있었으나 관련성은 불분명하다."

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Warden Stealer — Claude Code·Codex 토큰을 노리는 인포스틸러, 공개 IoC로 다시 보기"
+title: "Warden Stealer — AI 코딩 에이전트 토큰을 노리는 인포스틸러"
 date: 2026-11-17
 tags: [wardenstealer, infostealer, ai-agent, claude-code, maas, ioc]
 description: "Warden Stealer는 v1.9부터 AI 코딩 에이전트의 OAuth·API 토큰을 표준 수집한다. 공개 IoC를 abuse.ch 피드와 대조했더니 겹침이 작았고, C2 일부는 11월 중순까지 관측됐다."

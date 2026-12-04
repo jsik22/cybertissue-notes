@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "티오더 해킹 — 점주 비밀번호와 손님 방문 기록이 함께 나간 사고"
+title: "티오더 해킹·점주와 이용객 정보 유출"
 date: 2026-12-03
 tags: [torder, data-breach, table-order, smishing, korea]
 description: "테이블오더 업체 티오더가 외부 침입으로 점주 계정·비밀번호·계좌와 이용객 번호·방문 기록이 반출됐다고 밝혔다. 공개 정보로 본 사고의 모양과 점검할 항목을 정리했다."

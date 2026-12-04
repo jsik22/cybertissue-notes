@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "'No KR No FUN' 후속 — 대학 대량 유출 뒤 하위 사이트 변조로 옮겨 감"
+title: "KimJEN 'No KR No FUN' — 국내 대학 연쇄 해킹·유출 주장 — 후속: 하위 사이트 변조"
 date: 2026-12-02
 tags: [korea, university, defacement, telegram, data-breach]
 description: "국내 대학 28곳 유출을 주장한 'No KR No FUN'이 이후 2주 동안 전자도서관·전자책·학습관리 하위 사이트 변조를 이어 갔다. 침해가 확인된 곳은 순창군립도서관이다."

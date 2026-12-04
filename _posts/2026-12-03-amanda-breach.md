@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "소개팅 앱 아만다 해킹 — 관리자 기능 하나로 익명 글·위치 기록까지"
+title: "소개팅 앱 아만다 해킹·회원정보 유출"
 date: 2026-12-03
 tags: [amanda, data-breach, dating-app, admin-panel, korea]
 description: "누적 회원 700만의 소개팅 앱 아만다가 관리자 기능 취약점으로 닷새간 회원정보를 털렸다. 공개 정보로 본 사고의 모양과 앱 운영사가 점검할 항목을 정리했다."

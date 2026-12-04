@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "옵스나우 해킹 — 클라우드 연동 정보가 나가면 고객사가 할 일"
+title: "옵스나우 해킹·고객정보와 클라우드 연동 정보 유출"
 date: 2026-12-03
 tags: [opsnow, data-breach, cloud, supply-chain, saas, korea]
 description: "클라우드 관리 서비스 옵스나우에서 고객정보와 AWS·Azure·GCP 연동 정보 일부가 유출됐다. 공개 정보로 본 사고의 모양과 연동 고객사가 점검할 항목을 정리했다."

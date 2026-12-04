@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "망고페이 유출 — 결제 금액·청구 사유까지 나간 문자 청구서 서비스"
+title: "망고페이(엠피솔루션스) 결제·청구 고객 개인정보 유출"
 date: 2026-12-04
 tags: [mangopay, data-breach, payment, smishing, account-recovery, korea]
 description: "문자 청구서 결제 서비스 망고페이가 11월 두세 차례 뚫려 결제 고객 약 1,430명의 이름·번호·결제 내역이 나갔다. 공개 보도로 본 침입 경로와 점검 항목을 정리했다."

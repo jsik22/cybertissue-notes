@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "'No KR No FUN' 후속 — 교육부 집계 18곳, 행위자 주장 명단과 겹쳐"
+title: "KimJEN 'No KR No FUN' — 국내 대학 연쇄 해킹·유출 주장 — 후속: 교육부 집계 18곳"
 date: 2026-12-03
 tags: [korea, university, data-breach, rerp, lms]
 description: "국회에 제출된 교육부 자료가 대학 18곳에서 계정 6만8644개 유출을 확인했다. 18곳 모두 'No KR No FUN'이 11월 올린 31곳 명단 안에 있다."

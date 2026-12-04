@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "NH투자증권 해킹 — 나간 것은 사번·부서명, 남은 것은 연계 시스템"
+title: "NH투자증권 외부 해킹·임직원·협력사·고객 정보 유출"
 date: 2026-12-03
 tags: [nh-investment, data-breach, capital-market, infostealer, korea]
 description: "NH투자증권이 11월 28~30일 두 차례 외부 공격으로 임직원·협력사 5,042명과 고객 60명의 정보가 나갔다고 밝혔다. 공개 정보로 본 범위와 점검 항목을 정리했다."

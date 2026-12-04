@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "한화생명 다이렉트 해킹 — 고객 채널에서 설계사 정보까지 나간 사고"
+title: "한화생명 다이렉트 홈페이지 해킹·고객·설계사 288명 정보 유출"
 date: 2026-12-03
 tags: [hanwhalife, data-breach, insurance, infostealer, korea]
 description: "한화생명 다이렉트 홈페이지 비인가 접근으로 고객 169명과 설계사 119명의 기본 정보가 유출됐다. 공개 정보로 본 사고의 모양과 보험사가 점검할 항목을 정리했다."

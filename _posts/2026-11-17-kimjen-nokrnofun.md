@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "대학 연쇄 해킹 'No KR No FUN' — 주장한 명단 절반 이상이 같은 연구행정 시스템"
+title: "KimJEN 'No KR No FUN' — 국내 대학 연쇄 해킹·유출 주장"
 date: 2026-11-17
 tags: [korea, university, supply-chain, telegram, data-breach]
 description: "국내 대학 28곳 데이터를 공개했다고 주장한 KimJEN·'No KR No FUN'을 공개 정보로 봤다. 명단의 절반 이상이 같은 연구행정 시스템을 쓴다. 11-17 오후 유통 경로와 수능 관련 예고를 더했다."

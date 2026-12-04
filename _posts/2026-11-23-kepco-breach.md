@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "한전ON·전자조달시스템 침해 — 공식 발표와 다크웹 판매글 2건 비교"
+title: "한전ON·전자조달시스템 침해와 데이터 판매 주장"
 date: 2026-11-23
 tags: [kepco, kepco-on, kepco-srm, data-breach, darkforums, data-sale]
 description: "한전이 한전ON·SRM 침해로 152만 명분 유출을 공식 확인했다. DarkForums에는 조달·협력사 데이터와 전기요금 고객 데이터 판매글이 올라왔고, 공식 유출 데이터와 같은지는 확인되지 않았다."

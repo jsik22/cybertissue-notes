@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "보람상조리더스 해킹 — 사원 계좌번호 유출, 그룹 제재 반년 만의 재발"
+title: "보람상조리더스 업무시스템 해킹·사원 정보 유출"
 date: 2026-12-02
 tags: [boram-sangjo, data-breach, employee-data, sql-injection, korea]
 description: "보람상조리더스가 11월 26일 업무시스템 해킹으로 사원번호·계좌번호 등 7개 항목 유출을 알렸다. 같은 그룹은 2024년 SQL 인젝션 사고로 올해 5월 제재를 받았고, 판매·게재 주장은 찾지 못했다."

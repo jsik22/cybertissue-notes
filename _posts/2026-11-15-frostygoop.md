@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "FrostyGoop — Modbus로 난방을 끊은 ICS 악성코드, 공개 정보로 다시 보기"
+title: "FrostyGoop — Modbus TCP로 난방을 끊은 ICS 악성코드"
 date: 2026-11-15
 tags: [ics, ot, malware, modbus, frostygoop]
 description: "2024년 우크라이나 지역난방 중단에 쓰인 FrostyGoop(BUSTLEBERM)을 공개 보고서와 CyberTissue 조회 결과로 정리하고, OT 운영 조직이 점검할 항목을 뽑았다."

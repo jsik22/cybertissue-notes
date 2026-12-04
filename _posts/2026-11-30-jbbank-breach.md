@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "전북은행 비대면 가입 서버 해킹 — 467명 유출 뒤 공개 정보로 본 위험"
+title: "전북은행 비대면 가입 서버 해킹·467명 정보 유출"
 date: 2026-11-30
 tags: [jbbank, bank, data-breach, ai-agent, infostealer, korea]
 description: "전북은행 모바일 웹 비대면 상품가입 서버에서 고객·직원 467명의 계좌번호·연락처가 유출됐다. 공개 정보로 2차 피해 위험과 점검 항목을 정리했다."

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "카메라 관리 소프트웨어 침해 — CMS.exe에서 Wpcdoor 백도어까지, 두 보고서 대조"
+title: "카메라 관리 소프트웨어(CMS.exe) 침해와 Wpcdoor 백도어"
 date: 2026-11-27
 tags: [wpcdoor, larva-26013, supply-chain, dll-sideloading, cctv, backdoor]
 description: "국내 업체의 CCTV·DVR 관리 소프트웨어(CMS.exe)를 기점으로 한 침투를 Huntress와 ASEC가 각각 보고했다. 두 보고서가 같은 C2를 가리키는지 대조하고 점검 항목을 정리했다."

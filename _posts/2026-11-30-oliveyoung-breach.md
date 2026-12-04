@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "CJ올리브영 업무 시스템 침해 — 790명 유출과 인증 범위 밖 시스템"
+title: "CJ올리브영 업무 시스템 침해·개인정보 유출"
 date: 2026-11-30
 tags: [oliveyoung, cj-olive-young, data-breach, infostealer, isms-p, korea]
 description: "CJ올리브영이 사내 업무 시스템 무단 접근으로 임직원·협력사·고객 790명의 정보와 회원번호 자료 240만여 건이 유출됐다고 밝혔다. 뚫린 시스템은 ISMS-P 인증 범위 밖이었고 침입 경로와 행위자는 공개되지 않았다."

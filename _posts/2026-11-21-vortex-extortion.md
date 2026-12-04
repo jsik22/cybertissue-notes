@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Vortex 데이터 갈취 그룹 — 암호화 없이 Microsoft 365 전체 수집을 내세운 게재"
+title: "Vortex 데이터 갈취 그룹 — Microsoft 365 전체 수집 주장"
 date: 2026-11-21
 tags: [vortex, data-extortion, microsoft-365, healthcare, saas, ransomware]
 description: "11월 유출 사이트를 연 Vortex가 미국 의료기관 등을 게재했다. 게재 설명과 피해 기관 성명은 계정 몇 개를 통한 Microsoft 365 파일 반출을 가리킨다. 공개 자료와 점검 항목을 정리했다."

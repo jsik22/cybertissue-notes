@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "ARTEX — FBI가 경고한 AI 자율 침투 도구, 최신 변형 실측과 탐지"
+title: "ARTEX — AI 자율 침투 도구 오용과 탐지"
 date: 2026-11-21
 tags: [artex, agentic-ai, llm-guardrails, deepseek, fbi-flash]
 description: "FBI FLASH가 경고한 AI 자율 침투 도구 ARTEX의 현황과, Claude 거절 뒤 가짜 모델로 ARTEX 엔진을 돌려 실증한 탐지를 정리했다. 모델이 curl만 쓰는 정찰의 빈 곳은 사냥 룰로 메웠다."

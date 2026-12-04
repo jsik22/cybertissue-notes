@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "한국투자저축은행 유출 — 차단 이틀 뒤 다시 뚫린 대출 고객 정보"
+title: "한국투자저축은행 모바일 홈페이지 외부 접근·고객 8만6천여 명 정보 유출"
 date: 2026-12-04
 tags: [savings-bank, data-breach, korea, smishing, financial-sector]
 description: "한국투자저축은행 모바일 홈페이지가 11월 두 차례 뚫려 신용대출 신청 고객 위주로 8만6천여 명의 이름·전화번호·CI가 나갔다. 공개 보도로 본 경과와 점검 항목을 정리했다."

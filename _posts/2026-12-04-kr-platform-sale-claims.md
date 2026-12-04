@@ -11,7 +11,7 @@ sources:
   - {name: "보안뉴스", url: "https://www.boannews.com/news/articleView.html?idxno=140948"}
 excerpt: "카카오페이 4,319만 건 판매 글은 회사 대조로 허위로 확인됐다. 같은 작성자 이름의 판매 글이 다른 대형 플랫폼으로 이어지고 있어, 판매 주장을 가리는 근거와 점검 항목을 정리했다."
 updated: 2026-12-04 15:33:53 +0900
-note_kind: "주제"
+note_kind: "사건"
 ---
 
 ## 무슨 일인가

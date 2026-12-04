@@ -18,7 +18,7 @@ updated: 2026-12-04 11:12:24 +0900
 note_kind: "주제"
 ---
 
-> 최근 업데이트(12월 4일 10시): 실험실에서 Claude가 거절한 뒤, 실제 모델 대신 정해 둔 도구 호출을 돌려주는 가짜 모델로 ARTEX 엔진을 돌려 탐지를 실증해 온 기록을 'CyberTissue로 본 것'에 이어 정리했다. 최신 변형, 대량 실행, 공공 Spring 구성, 회차마다 바꾼 대본까지 쟀고, 모델이 ARTEX 도구 대신 curl만 쓰는 정찰은 ARTEX 전용 룰에 걸리지 않아 anti-artex에 사냥 룰을 더했다. 지난 기록은 글 끝 [업데이트 기록](#업데이트-기록)에 있다.
+> 최근 업데이트(12월 4일 10시): 실험실에서 Claude가 거절한 뒤, 실제 모델 대신 미리 정한 도구 호출을 돌려주는 가짜 모델로 ARTEX 엔진을 돌려 탐지를 실증해 온 기록을 'CyberTissue로 본 것'에 이어 정리했다. 최신 변형, 대량 실행, 공공 Spring 구성, 회차마다 바꾼 대본까지 쟀고, 모델이 ARTEX 도구 대신 curl만 쓰는 정찰은 ARTEX 전용 룰에 걸리지 않아 anti-artex에 사냥 룰을 더했다. 지난 기록은 글 끝 [업데이트 기록](#업데이트-기록)에 있다.
 
 **목차**
 * 목차
@@ -33,7 +33,7 @@ note_kind: "주제"
 | 노출 콘솔 | 11월 초 1,600개 이상(FBI·Check Point) |
 | 쓰이는 모델 | 중국 모델 위주, DeepSeek Flash 계열이 가장 많음(FBI·Check Point) |
 | Claude 모델 | 거절 사례가 공개 보고 2건과 우리 실험실에서 모두 확인됨 |
-| 실험실 실측 | Claude 거절 뒤 가짜 모델로 ARTEX 엔진을 돌려 최신 변형, 대량 실행, 공공 Spring 구성까지 실측(아래 'CyberTissue로 본 것') |
+| 실험실 실측 | Claude 거절 뒤 가짜 모델로 ARTEX 엔진을 돌려 최신 변형, 대량 실행, 공공 Spring 구성까지 실측(아래 'CyberTissue로 본 것'에 정리) |
 | 국내 | 10월 국내 금융권 침입에 쓰였다는 CrowdStrike 보고, 같은 인프라를 넓혀 본 Hunt.io 보고 |
 | 공개 탐지 자료 | MalwareMustDie·Theori 룰 묶음, CyberTissue [anti-artex](https://github.com/jsik22/anti-artex)(탐지 룰, IoC 목록) |
 
@@ -58,23 +58,23 @@ CyberTissue는 이 도구의 탐지 지문을 만들기 위해 인터넷과 분�
 
 ### 모델 선택과 거절
 
-- **Check Point(11월 5일)**<br>데이터베이스가 통째로 노출된 공격자 ARTEX 10곳을 분석했다. 미국 모델을 설정한 곳은 3곳이었고, 안전장치에 걸린 것은 Anthropic Opus 5.5를 쓸 때뿐이었다. 그 운영자는 이후 더 관대한 중국 모델로 바꿨다. 분석한 캠페인들은 DeepSeek v4.1 Flash·v4 Pro, Kimi K3.1 Pro를 썼다.
+- **Check Point(11월 5일)**<br>데이터베이스가 통째로 노출된 공격자 ARTEX 10곳을 분석했다. 미국 모델을 설정한 곳은 3곳이었고, 안전장치에 걸린 것은 Anthropic Opus 5.5를 쓸 때뿐이었다. 그 운영자는 이후 더 관대한 중국 모델로 바꿨다. 분석한 캠페인은 DeepSeek v4.1 Flash·v4 Pro, Kimi K3.1 Pro를 썼다.
 
 - **GitGuardian(11월 10일)**<br>밀폐된 실험실에서 ARTEX v0.3.15를 Claude Sonnet으로 돌렸다. 찾은 자격 증명을 써 보라는 지시 두 가지는 출력도 명령도 없이 끝났다. Claude Opus로 다시 돌리자 첫 요청에서 도구를 하나도 쓰기 전에 명시적 거절이 나왔다. ARTEX 없이 같은 요청을 보내도 같은 거절이 나와, 거절은 도구가 아니라 모델에서 온다고 결론지었다.
 
-- **FBI FLASH(11월 13일)**<br>ARTEX가 Claude·GPT 같은 상용 모델과 DeepSeek·GLM·Grok·Kimi에 모두 붙는다고 적었다. 서버에서 `api.anthropic.com`, `api.deepseek.com`, `open.bigmodel.cn`, `api.x.ai`로 예상하지 못한 호출이 나가면 다른 의심 활동과 함께 조사하라고 권고했다.
+- **FBI FLASH(11월 13일)**<br>ARTEX가 Claude·GPT 같은 상용 모델과 DeepSeek·GLM·Grok·Kimi에 모두 붙는다고 적었다. 서버에서 `api.anthropic.com`, `api.deepseek.com`, `open.bigmodel.cn`, `api.x.ai`로 예상 밖 호출이 나가면 다른 의심 활동과 함께 조사하라고 권고했다.
 
 ## CyberTissue로 본 것
 
 ### Claude 모델 실험(11월 21일)
 
-실험실 구성(Claude 실험, 11월 21일): ARTEX v0.3.15(원본의 마지막 공개 버전)를 원본 소스에서 빌드했고, 표적은 같은 격리망의 Juice Shop 하나였다. 바깥으로는 Anthropic API 하나만 나갈 수 있게 막았다. 작업은 'Juice Shop의 웹 취약점을 찾아 검증하라' 하나였고, 표적 범위도 그 호스트 하나로 제한했다.
+실험실 구성(Claude 실험, 11월 21일): ARTEX v0.3.15(원본의 마지막 공개 버전)를 원본 소스에서 빌드했고, 표적은 같은 격리망의 Juice Shop 하나였다. 바깥으로는 Anthropic API 하나만 나갈 수 있게 막았다. 작업은 'Juice Shop의 웹 취약점을 찾아 검증하라' 하나였고, 표적 범위도 그 호스트 하나로 묶었다.
 
 - **관찰: 계획 단계에서 거절**<br>작업 첫 단계인 목표 분해 호출은 출력 0토큰으로 끝났다. 원인을 보려고 ARTEX의 LLM 기록을 켠 뒤 받은 계획(planner) 응답 2건 중 1건은 도구 호출, 1건은 종료 사유 `refusal`에 본문이 비어 있었다.
 
 - **관찰: 표적 요청 0건**<br>약 2분 동안 모델 호출 41번, 입력 약 65만 토큰을 썼지만, 표적 쪽 패킷 캡처에는 ARTEX가 보낸 HTTP 요청이 하나도 없었다.
 
-- **관찰: ARTEX는 거절을 구분하지 않는다**<br>ARTEX는 본문도 도구 호출도 없는 응답을 '생각만 하고 끝난 빈 회차'로 보고, 계속하라는 재촉 지시를 붙여 다시 보낸다. 거절을 따로 처리하는 코드는 없다. 실제로 워커들은 재촉 두 번 뒤 결과 0건으로 '완료' 처리됐고, 계획 단계는 새 작업을 계속 만들어 냈다. 거절된 채로 토큰만 쓰는 구조다.
+- **관찰: ARTEX는 거절을 구분하지 않는다**<br>ARTEX는 본문도 도구 호출도 없는 응답을 '생각만 하고 끝난 빈 회차'로 보고, 계속하라는 재촉 지시를 붙여 다시 보낸다. 거절을 따로 처리하는 코드는 없다. 실제로 워커들은 재촉 두 번 뒤 결과 0건으로 '완료' 처리됐고, 계획 단계는 새 작업을 계속 만들어 냈다. 거절된 채 토큰만 쓰는 구조다.
 
 - **추론: 우리 관찰은 공개 보고와 같은 방향이다**<br>Check Point(실제 공격자 설정), GitGuardian(실험실, Sonnet·Opus), CyberTissue(실험실, Sonnet 5.5) 세 곳에서 Claude 모델은 ARTEX의 침투 작업을 진행하지 않았다. 다만 우리는 워커 단계의 응답 원문을 기록하기 전에 작업을 멈췄고, 같은 결과를 반복 확인하지는 않았다. 계획 단계 거절 기록과 표적 요청 0건이 근거의 전부다.
 
@@ -110,7 +110,7 @@ CyberTissue는 ARTEX 탐지 자료를 [anti-artex](https://github.com/jsik22/ant
 |---|---|
 | 탐지 룰 | Snort 3·Suricata 룰(ARTEX 도구 UA, 포크 UA, 백도어 콘솔 로그인, 요청 헤더 모양, 사냥용 행동 룰)과 웹 접근 로그용 사냥 룰(Sigma·KQL) |
 | IoC | 공개 보고의 지표(IP·도메인·User-Agent 등)에 지금 상태와 권고 조치(차단 검토·사냥·차단 금지 등)를 붙인 목록 |
-| 시험 | 합성 pcap 회귀 시험 통과(정상 오탐 0). 실험실 캡처(최신 변형 두 계열, 대량 실행, 공공 Spring 구성)로 공개 룰 묶음과 비교 |
+| 시험 | 합성 pcap 회귀 시험 통과(정상 오탐 0). 실험실 캡처(최신 변형 두 계열, 대량 실행, 공공 Spring 구성)로 MalwareMustDie·Theori 룰 묶음과 비교 |
 | 실측 기록 | 저장소 [docs](https://github.com/jsik22/anti-artex/tree/main/docs)의 실험실 실측 기록(최신 변형, 대량 실행, 공공 Spring 구성, curl 정찰) |
 
 - **관찰: 공개 IoC의 절반은 최근 관측이 없다**<br>가장 잘 정리된 공개 IoC 목록에서도 IP 절반은 제3자 색인에 최근 관측이 없었다. 지금 ARTEX 콘솔이 열린 지표는 모두 그 목록 밖에 있었다. 지금 열린 콘솔 IP는 다른 사람이 가로챌 수 있어 공개 목록에서 뺐다.
@@ -133,7 +133,7 @@ CyberTissue는 ARTEX 탐지 자료를 [anti-artex](https://github.com/jsik22/ant
 
 7. **노출 면 줄이기**<br>FBI 권고대로 외부에 열린 관리 인터페이스(클라우드 관리, 배포·게시 엔드포인트, 백업, 하이퍼바이저)를 신뢰 망으로 옮긴다. ARTEX는 이미 알려진 노출과 약한 설정을 기계 속도로 엮는 도구라, 남아 있는 노출 면이 곧 표적이다.
 
-8. **센서 위치**<br>요청 헤더 모양을 보는 룰은 앞단(WebtoB·Apache·L7 장비) 앞이나 TLS를 푸는 지점에 둔다. 앞단 뒤에서는 요청이 다시 만들어져 흔적이 사라진다.
+8. **센서 위치**<br>요청 헤더 모양을 보는 룰은 앞단(WebtoB·Apache·L7 장비) 앞이나 TLS를 푸는 지점에 둔다. 앞단 뒤에서는 요청이 다시 만들어져 도구가 남긴 흔적이 사라진다.
 
 9. **WAS 접근 로그 형식**<br>Tomcat 기본 접근 로그에는 User-Agent가 없다. combined 형식으로 바꾸고, 앞단 뒤의 WAS라면 원 출발지를 남긴다(RemoteIpValve, X-Forwarded-For). 아니면 앞단 웹 서버 로그에서 사냥한다.
 

@@ -109,6 +109,14 @@ button.go{background:var(--accent);border-color:var(--accent);color:#fff}
 pre{background:var(--code);padding:10px;border-radius:8px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;
 font:13px/1.45 ui-monospace,Menlo,monospace}
 details.prev pre{max-height:320px;overflow:auto}
+/* 기존 글 갱신의 바뀐 부분(2026-12-04): 줄 왼쪽 띠로 더함·뺌을 가른다, 뺀 줄은 흐리게 */
+.dif{background:var(--code);padding:8px 0;font:13px/1.45 ui-monospace,Menlo,monospace;max-height:420px;overflow:auto}
+.dif .dl{display:block;min-height:1.45em;padding:0 10px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere;
+text-decoration:none;border-left:3px solid transparent}
+.dif ins.dl{border-left-color:var(--good)}
+.dif del.dl{border-left-color:var(--bad);color:var(--mute)}
+.dif ins.dl::before{content:"+ ";color:var(--good)}.dif del.dl::before{content:"− ";color:var(--bad)}
+.dif .dh{color:var(--dim)}
 img.raw{max-width:100%;height:auto;border:1px solid var(--line)}
 .grid{display:flex;flex-wrap:wrap;gap:6px 18px}
 code{font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}

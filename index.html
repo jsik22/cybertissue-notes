@@ -58,6 +58,7 @@ th{font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}
 tr:last-child td{border-bottom:0}
 td.nw,.nw{white-space:nowrap}
 .iocw th,.iocw td{white-space:nowrap}.iocw a.cid{max-width:none;overflow:visible}   /* IoC 표: 줄바꿈 없이 한 줄, 넘치면 상자 안 가로 스크롤(2026-12-05 사용자) */
+.iocw .src{max-width:none}.iocw td:has(> .src){width:auto}   /* 출처 칸 폭 제한(10em·1%)을 풀어야 표가 글자만큼 넓어지고 테두리·머리글 띠가 따라간다 */
 .nwd{white-space:nowrap}   /* 노트 표 갱신 날짜가 좁은 화면에서 꺾이지 않게, 글꼴·색은 그대로(2026-12-05) */
 a.cid{display:inline-block;max-width:10em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 .cnm{color:var(--mute);font-size:12px;max-width:16em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

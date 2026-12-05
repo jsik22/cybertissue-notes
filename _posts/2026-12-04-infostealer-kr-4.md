@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "털린 정보는 어디로 팔려 가나"
+title: "털린 정보는 어떻게 유통되나"
 date: 2026-12-04
 tags: [infostealer, stealer-logs, credential-market, telegram, initial-access]
 description: "인포스틸러가 훔친 기록은 며칠, 빠르면 하루 만에 상품이 된다. 만드는 쪽·퍼뜨리는 쪽·사는 쪽으로 나뉜 구조, 로그 상점과 텔레그램 채널, 국내 계정 묶음, 그리고 산 사람이 그것으로 하는 일을 따라간다."
@@ -25,7 +25,7 @@ kind: series
 series: "인포스틸러 생태계"
 part: 4
 excerpt: "인포스틸러가 훔친 기록은 며칠, 빠르면 하루 만에 상품이 된다. 만드는 쪽·퍼뜨리는 쪽·사는 쪽으로 나뉜 구조, 로그 상점과 텔레그램 채널, 국내 계정 묶음, 그리고 산 사람이 그것으로 하는 일을 따라간다."
-updated: 2026-12-04 18:15:31 +0900
+updated: 2026-12-05 21:03:29 +0900
 note_kind: "주제"
 ---
 

@@ -367,7 +367,12 @@ section[id^="cat-"]{scroll-margin-top:12px}section[id^="cat-"] h3{margin:var(--c
 .cmap .ghost{fill:var(--ct-surface);stroke:var(--ct-text-faint);stroke-dasharray:2 2}
 .cmap .no{fill:var(--ct-bg);font:600 10px var(--ct-font-body)}
 .cml{columns:2;column-gap:var(--ct-space-6);font-size:var(--ct-text-sm);margin:var(--ct-space-2) var(--ct-space-2) var(--ct-space-1);padding:0;list-style:none}
-.cml li{break-inside:avoid;margin:0 0 var(--ct-space-1);display:flex;align-items:baseline;gap:var(--ct-space-2);min-width:0}
+.cml li{break-inside:avoid;margin:0 0 var(--ct-space-1);display:flex;align-items:center;gap:var(--ct-space-2);min-width:0}
+.cml .no{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;
+background:var(--sev);color:var(--ct-bg);font:600 11px var(--ct-font-body)}
+.sevlg{display:flex;flex-wrap:wrap;gap:var(--ct-space-2) var(--ct-space-4);margin:var(--ct-space-2) var(--ct-space-2) var(--ct-space-1);
+font:600 var(--ct-text-xs) var(--ct-font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ct-text-muted)}
+.sevlg span{display:inline-flex;align-items:center;gap:6px}.sevlg span[class]{color:var(--ct-text-muted)}   /* 글자는 같은 회색, 색은 점에만 */.sevlg i{width:10px;height:10px;border-radius:50%;background:var(--sev)}
 .cml li>*{flex:none}.cml li .t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* 한 줄, 넘치면 …(12-05 사용자) */
 .cml .rd{font-family:var(--ct-font-mono);color:var(--ct-text-faint)}
 .mv .mvr{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
@@ -376,6 +381,7 @@ section[id^="cat-"]{scroll-margin-top:12px}section[id^="cat-"] h3{margin:var(--c
 font:var(--ct-text-xs) var(--ct-font-body);color:var(--ct-text-muted)}
 .mv:has(#cmv-a:checked) label[for=cmv-a],.mv:has(#cmv-b:checked) label[for=cmv-b]{background:var(--ct-accent-soft);color:var(--ct-text);border-color:var(--ct-accent)}
 .mv:has(#cmv-a:focus-visible) label[for=cmv-a],.mv:has(#cmv-b:focus-visible) label[for=cmv-b]{outline:2px solid var(--ct-accent);outline-offset:2px}
+.cmap.rounds{width:auto;max-width:100%;height:auto}
 .mv .mvb{display:none}.mv:has(#cmv-b:checked) .mva{display:none}.mv:has(#cmv-b:checked) .mvb{display:block}
 .cmap .n-case text{fill:var(--ct-text);font-weight:700;font-size:14px}
 .cmap .lb{fill:var(--ct-text-faint)}
@@ -393,7 +399,7 @@ body.lg{min-height:100vh}
 .lgm .brand img{height:36px}
 .lgm .sub{color:var(--ct-text-muted);margin:var(--ct-space-2) 0 var(--ct-space-5);font:var(--ct-text-sm) var(--ct-font-mono)}
 @media (max-width:700px){.mapcard{overflow-x:auto}.mapcard .cmap{width:760px;max-width:none}.maphint{display:block}
-.mapcard .cmap.flow{width:1100px}.mapcard .cmap.rounds{width:900px}.cml{columns:1}}
+.mapcard .cmap.flow{width:1100px}.mapcard .cmap.rounds{width:auto;max-width:none}.cml{columns:1}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.xh .bar{padding:0 var(--ct-space-4)}.xh nav{order:3;flex-basis:100%}.xq{margin-left:auto}.xq input{width:150px}
 main{padding:var(--ct-space-4) var(--ct-space-4) var(--ct-space-12)}.hero{padding-top:var(--ct-space-8)}.hero .mk,.hero .mkp{display:none}

@@ -372,7 +372,9 @@ section[id^="cat-"]{scroll-margin-top:12px}section[id^="cat-"] h3{margin:var(--c
 background:var(--sev);color:var(--ct-bg);font:600 11px var(--ct-font-body)}
 .sevlg{display:flex;flex-wrap:wrap;gap:var(--ct-space-2) var(--ct-space-4);margin:var(--ct-space-2) var(--ct-space-2) var(--ct-space-1);
 font:600 var(--ct-text-xs) var(--ct-font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ct-text-muted)}
-.sevlg span{display:inline-flex;align-items:center;gap:6px}.sevlg span[class]{color:var(--ct-text-muted)}   /* 글자는 같은 회색, 색은 점에만 */.sevlg i{width:10px;height:10px;border-radius:50%;background:var(--sev)}
+.sevlg span{display:inline-flex;align-items:center;gap:6px}.sevlg i{width:10px;height:10px;border-radius:50%;background:var(--sev)}
+.sevlg .lg-critical{--sev:var(--ct-sev-critical)}.sevlg .lg-high{--sev:var(--ct-sev-high)}.sevlg .lg-medium{--sev:var(--ct-sev-medium)}
+.sevlg .lg-low{--sev:var(--ct-sev-low)}.sevlg .lg-info{--sev:var(--ct-sev-info)}   /* 글자는 같은 회색, 색은 점에만(sev-* class 안 씀) */
 .cml li>*{flex:none}.cml li .t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* 한 줄, 넘치면 …(12-05 사용자) */
 .cml .rd{font-family:var(--ct-font-mono);color:var(--ct-text-faint)}
 .mv .mvr{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}

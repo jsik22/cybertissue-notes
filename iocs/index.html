@@ -367,7 +367,9 @@ section[id^="cat-"]{scroll-margin-top:12px}section[id^="cat-"] h3{margin:var(--c
 .cmap .ghost{fill:var(--ct-surface);stroke:var(--ct-text-faint);stroke-dasharray:2 2}
 .cmap .no{fill:var(--ct-bg);font:600 10px var(--ct-font-body)}
 .cml{columns:2;column-gap:var(--ct-space-6);font-size:var(--ct-text-sm);margin:var(--ct-space-2) var(--ct-space-2) var(--ct-space-1);padding:0;list-style:none}
-.cml li{break-inside:avoid;margin:0 0 var(--ct-space-1)}.cml .rd{font-family:var(--ct-font-mono);color:var(--ct-text-faint)}
+.cml li{break-inside:avoid;margin:0 0 var(--ct-space-1);display:flex;align-items:baseline;gap:var(--ct-space-2);min-width:0}
+.cml li>*{flex:none}.cml li .t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* 한 줄, 넘치면 …(12-05 사용자) */
+.cml .rd{font-family:var(--ct-font-mono);color:var(--ct-text-faint)}
 .mv .mvr{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .mv .mvt{display:flex;gap:6px;margin:var(--ct-space-1) var(--ct-space-1) var(--ct-space-2)}
 .mv .mvt label{padding:2px var(--ct-space-3);border-radius:999px;border:1px solid var(--ct-border);cursor:pointer;

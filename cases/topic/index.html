@@ -360,6 +360,21 @@ section[id^="cat-"]{scroll-margin-top:12px}section[id^="cat-"] h3{margin:var(--c
 .cmap .n-f.sev-critical circle,.cmap .n-f.sev-high circle,.cmap .n-f.sev-medium circle,.cmap .n-f.sev-low circle,
 .cmap .n-f.sev-info circle{fill:var(--sev);stroke:none}
 .cmap text{fill:var(--ct-text-muted);font:12px var(--ct-font-body)}
+/* 방향 그래프·회차 레인(2026-12-05 사용자 시안 A·B) */
+.cmap path.e{fill:none}.cmap .ah{fill:var(--ct-border-strong)}
+.cmap .rd,.cmap .rdh{font-family:var(--ct-font-mono);fill:var(--ct-text-faint)}.cmap .num,.cmap .xt,.cmap .dimt{fill:var(--ct-text-faint)}
+.cmap .dimt{font-size:11px}.cmap .grid{stroke:var(--ct-border);stroke-dasharray:2 3}.cmap .lane{stroke:var(--ct-border)}
+.cmap .ghost{fill:var(--ct-surface);stroke:var(--ct-text-faint);stroke-dasharray:2 2}
+.cmap .no{fill:var(--ct-bg);font:600 10px var(--ct-font-body)}
+.cml{columns:2;column-gap:var(--ct-space-6);font-size:var(--ct-text-sm);margin:var(--ct-space-2) var(--ct-space-2) var(--ct-space-1);padding:0;list-style:none}
+.cml li{break-inside:avoid;margin:0 0 var(--ct-space-1)}.cml .rd{font-family:var(--ct-font-mono);color:var(--ct-text-faint)}
+.mv .mvr{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.mv .mvt{display:flex;gap:6px;margin:var(--ct-space-1) var(--ct-space-1) var(--ct-space-2)}
+.mv .mvt label{padding:2px var(--ct-space-3);border-radius:999px;border:1px solid var(--ct-border);cursor:pointer;
+font:var(--ct-text-xs) var(--ct-font-body);color:var(--ct-text-muted)}
+.mv:has(#cmv-a:checked) label[for=cmv-a],.mv:has(#cmv-b:checked) label[for=cmv-b]{background:var(--ct-accent-soft);color:var(--ct-text);border-color:var(--ct-accent)}
+.mv:has(#cmv-a:focus-visible) label[for=cmv-a],.mv:has(#cmv-b:focus-visible) label[for=cmv-b]{outline:2px solid var(--ct-accent);outline-offset:2px}
+.mv .mvb{display:none}.mv:has(#cmv-b:checked) .mva{display:none}.mv:has(#cmv-b:checked) .mvb{display:block}
 .cmap .n-case text{fill:var(--ct-text);font-weight:700;font-size:14px}
 .cmap .lb{fill:var(--ct-text-faint)}
 .cmap a{text-decoration:none}
@@ -375,7 +390,8 @@ body.lg{min-height:100vh}
 .lgm{max-width:440px;margin:14vh auto 0;padding:var(--ct-space-4)}
 .lgm .brand img{height:36px}
 .lgm .sub{color:var(--ct-text-muted);margin:var(--ct-space-2) 0 var(--ct-space-5);font:var(--ct-text-sm) var(--ct-font-mono)}
-@media (max-width:700px){.mapcard{overflow-x:auto}.mapcard .cmap{width:760px;max-width:none}.maphint{display:block}}
+@media (max-width:700px){.mapcard{overflow-x:auto}.mapcard .cmap{width:760px;max-width:none}.maphint{display:block}
+.mapcard .cmap.flow{width:1100px}.mapcard .cmap.rounds{width:900px}.cml{columns:1}}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.xh .bar{padding:0 var(--ct-space-4)}.xh nav{order:3;flex-basis:100%}.xq{margin-left:auto}.xq input{width:150px}
 main{padding:var(--ct-space-4) var(--ct-space-4) var(--ct-space-12)}.hero{padding-top:var(--ct-space-8)}.hero .mk,.hero .mkp{display:none}
